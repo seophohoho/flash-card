@@ -1,6 +1,7 @@
 const FENCE = /^```\s*([^`\s]*)\s*$/;
 const HEADING = /^(#{1,4})\s+(.*?)\s*#*\s*$/;
 const HR = /^(?:-{3,}|\*{3,}|_{3,})\s*$/;
+const IMAGE = /^!\[([^\]]*)\]\((summary\/images\/[\w.-]+)\)\s*$/;
 const BULLET = /^(\s*)([-*]|\d+\.)\s+(.*)$/;
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
 
@@ -39,6 +40,7 @@ function startsBlock(lines, i) {
     FENCE.test(line) ||
     HEADING.test(line) ||
     HR.test(line) ||
+    IMAGE.test(line) ||
     BULLET.test(line) ||
     line.startsWith(">") ||
     isTableStart(lines, i)
@@ -92,6 +94,13 @@ export function parseBlocks(markdown) {
       }
       i += 1;
       blocks.push({ type: "code", lang: fence[1], text: body.join("\n") });
+      continue;
+    }
+
+    const image = IMAGE.exec(line);
+    if (image) {
+      blocks.push({ type: "image", alt: image[1], src: image[2] });
+      i += 1;
       continue;
     }
 

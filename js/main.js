@@ -5,7 +5,6 @@ import { bindInput } from "./input.js";
 import { playTransition, playDeal } from "./animate.js";
 import { fitCard, getAvailableHeight } from "./fit.js";
 import { openSummary, closeSummary } from "./summary.js";
-import { openExam, closeExam } from "./exam.js";
 
 const FILTERS = [
   ["all", "전체"],
@@ -28,7 +27,6 @@ const orderEl = document.getElementById("order");
 const errorEl = document.getElementById("error");
 const modesEl = document.getElementById("modes");
 const summaryEl = document.getElementById("summary");
-const examEl = document.getElementById("exam");
 
 let deck = null;
 let busy = false;
@@ -53,14 +51,13 @@ function applyMode() {
   controlsEl.hidden = !showCards;
   errorEl.hidden = !(cards && cardsFailed);
   summaryEl.hidden = mode !== "summary";
-  examEl.hidden = mode !== "exam";
   for (const button of modesEl.children) {
     button.classList.toggle("active", button.dataset.mode === mode);
   }
 }
 
 function parseHash() {
-  const match = /^#(summary|exam)(?:-(\d+))?$/.exec(window.location.hash);
+  const match = /^#(summary)(?:-(\d+))?$/.exec(window.location.hash);
   return match ? { mode: match[1], part: match[2] ? Number(match[2]) - 1 : 0 } : { mode: "cards", part: 0 };
 }
 
@@ -69,11 +66,8 @@ function setMode(next, part = 0) {
   mode = next;
   applyMode();
   if (previous === "summary") closeSummary();
-  if (previous === "exam") closeExam();
   if (next === "summary") {
     openSummary(part);
-  } else if (next === "exam") {
-    openExam(part);
   } else {
     history.replaceState(null, "", window.location.pathname + window.location.search);
     if (deck) fit();
@@ -154,7 +148,7 @@ function renderOptions() {
     optionsEl.appendChild(box);
   };
   group(
-    [["all", "전체 과목", counts.all], ...SUBJECTS.map(([k, l]) => [k, l, counts[k]])],
+    [["all", "전체 과목", counts.all], ...SUBJECTS.filter(([k]) => counts[k] > 0).map(([k, l]) => [k, l, counts[k]])],
     (value) => value === deck.subject(),
     (value) => {
       if (deck.setSubject(value)) renderAll();
@@ -238,7 +232,7 @@ async function boot() {
   const initial = parseHash();
   if (initial.mode !== "cards") setMode("summary", initial.part);
   try {
-    const response = await fetch("questions.json");
+    const response = await fetch("questions.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { questions } = parseQuestions(await response.json());
     if (questions.length === 0) throw new Error("no valid questions");

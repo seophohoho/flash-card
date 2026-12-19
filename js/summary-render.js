@@ -78,16 +78,17 @@ export function renderTable(block) {
 }
 
 export function renderCode(block) {
+  const language = block.lang === "py" ? "python" : block.lang;
   const box = el("div", "code-card");
   const head = el("div", "code-head");
   head.appendChild(el("span", "dot"));
   head.appendChild(el("span", "dot"));
   head.appendChild(el("span", "dot"));
-  head.appendChild(el("span", "code-lang", block.lang || "text"));
+  head.appendChild(el("span", "code-lang", language || "text"));
   box.appendChild(head);
   const pre = el("pre");
   const code = el("code");
-  if (block.lang === "python") {
+  if (language === "python") {
     for (const part of highlightPython(block.text)) {
       if (part.cls) code.appendChild(el("span", part.cls, part.text));
       else code.appendChild(document.createTextNode(part.text));
@@ -124,7 +125,7 @@ function renderHeading(block, state) {
   const node = el(tag);
   const numbered =
     block.level === 2
-      ? /^(\d+)\.\s*(.*)$/.exec(block.text)
+      ? /^(\d+(?:\.\d+)*)\.?\s+(.*)$/.exec(block.text)
       : block.level === 3
         ? /^(\d+(?:-\d+)+)\.\s*(.*)$/.exec(block.text)
         : null;
@@ -185,6 +186,15 @@ export function renderPart(container, part, index, total) {
         renderInline(p, block.text);
         target.appendChild(p);
       }
+    } else if (block.type === "image") {
+      const figure = el("figure", "summary-image");
+      const image = el("img");
+      image.src = block.src;
+      image.alt = block.alt;
+      image.loading = "lazy";
+      figure.appendChild(image);
+      if (block.alt) figure.appendChild(el("figcaption", "", block.alt));
+      target.appendChild(figure);
     } else if (block.type === "quote") {
       const q = el("blockquote", "callout note");
       renderInline(q, block.text);

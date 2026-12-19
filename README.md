@@ -22,23 +22,15 @@ node --test
 
 ## 과목평가 요약본
 
-상단의 "과목평가" 버튼을 누르면 `summary/flink_summary.md`와 `summary/spark_summary.md`를 읽어 요약본 화면으로 바꾼다. 마크다운은 `js/markdown.js`가 직접 해석하고, 다이어그램(mermaid)은 `vendor/mermaid.min.js`(11.17.2)가 그린다. 이 파일은 요약본을 열 때만 불러온다. 요약본을 고치려면 해당 과목 파일(`summary/flink_summary.md`, `summary/spark_summary.md`)을 수정한다. 각 파일은 `# ` 제목마다 한 편으로 나뉘고, 편은 flink 1편 뒤에 spark 1편 순서로 이어진다. `#summary-2`처럼 주소 끝에 붙이면 해당 편으로 바로 열린다.
+상단의 "과목평가" 버튼을 누르면 `summary/final_exam_summary.md`를 읽어 개념 정리 화면으로 바꾼다. Airflow와 Elasticsearch만 표시하며, `# ` 제목마다 한 편으로 나뉜다. 마크다운은 `js/markdown.js`가 해석한다.
 
-## 월말 평가
-
-상단의 "월말 평가" 버튼은 `exam/exam.json`을 읽어 실습·과제 42개를 한 문제씩 보여 준다. 정답이 채워진 코드(빈칸 정답은 노란색), 실행 출력, 핵심 개념을 읽기만 하는 화면이다. `#exam-3`처럼 주소 끝에 붙이면 해당 문제로 바로 열린다.
-
-`exam/exam.json`은 `ws_hw/`에서 만든다. 문제를 고치면 다시 만든다.
-
-```bash
-node scripts/build-exam.js
-```
-
-경로를 바꾸려면 `node scripts/build-exam.js <ws_hw 경로> <출력 json 경로>`.
+노션 [마지막 과목평가 준비](https://www.notion.so/43a4e9fb8d5780e5832cdd15d0145a25)의 내용을 반영했다. `#summary-1`은 Airflow, `#summary-2`는 Elasticsearch다. Elasticsearch는 원문에도 제목만 있다. `summary/final_exam_summary.md`는 문구를 유지하고 표·코드 등 표시 형식만 변환한 파일이며, 이미지 11개는 `summary/images/`에 저장했다. 가져온 원문은 `summary/notion-final-exam-source.md`에 별도로 보관한다.
 
 ## 문제 파일
 
 `questions.json`의 모양과 규칙은 [questions-format.md](questions-format.md)를 본다.
+
+현재 문제 카드는 과목평가 개념 정리의 Airflow 1.1~1.19 범위에서 만든 기초 문제 40개다. 객관식 28개, 단답형 8개, 짧은 서술형 4개이며, 각 해설 끝에 해당 절 번호를 출처로 표시한다.
 
 ## 배포
 

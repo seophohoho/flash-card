@@ -29,7 +29,7 @@
   color: #fff;
 }
 
-:is(#summary, #exam) {
+#summary {
   position: fixed;
   top: 52px;
   left: 0;
@@ -45,7 +45,7 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-:is(#sum-bar, #exam-bar) {
+#sum-bar {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -110,7 +110,7 @@
   color: #fff;
 }
 
-:is(#sum-toc, #exam-toc) {
+#sum-toc {
   flex: none;
   border: 1.5px solid #d6ccb2;
   background: #fff;
@@ -122,7 +122,7 @@
   cursor: pointer;
 }
 
-:is(#sum-progress, #exam-progress) {
+#sum-progress {
   position: absolute;
   left: 0;
   right: 0;
@@ -133,7 +133,7 @@
   transform: scaleX(0);
 }
 
-:is(#sum-article, #exam-article) {
+#sum-article {
   max-width: 780px;
   margin: 0 auto;
   padding: 14px 10px 8px;
@@ -197,7 +197,7 @@
   letter-spacing: -0.01em;
 }
 
-:is(#summary, #exam) .hero-sub {
+#summary .hero-sub {
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
@@ -224,7 +224,7 @@
   padding: 0 4px;
 }
 
-:is(#summary, #exam) h2 {
+#summary h2 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -235,7 +235,7 @@
   letter-spacing: -0.01em;
 }
 
-:is(#summary, #exam) h2 .num {
+#summary h2 .num {
   flex: none;
   min-width: 30px;
   height: 30px;
@@ -249,7 +249,7 @@
   font-weight: 700;
 }
 
-:is(#summary, #exam) h3 {
+#summary h3 {
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -261,14 +261,14 @@
   font-weight: 700;
 }
 
-:is(#summary, #exam) h3 .num {
+#summary h3 .num {
   flex: none;
   color: #b0833a;
   font-size: 13px;
   font-weight: 700;
 }
 
-:is(#summary, #exam) h4 {
+#summary h4 {
   margin: 18px 0 4px;
   font-size: 14px;
   font-weight: 700;
@@ -276,20 +276,20 @@
   letter-spacing: 0.02em;
 }
 
-:is(#summary, #exam) p {
+#summary p {
   margin: 10px 0;
   line-height: 1.75;
   color: #333;
   overflow-wrap: anywhere;
 }
 
-:is(#summary, #exam) strong {
+#summary strong {
   font-weight: 700;
   color: #1c1c1c;
   background: linear-gradient(transparent 62%, rgba(255, 207, 70, 0.42) 62%);
 }
 
-:is(#summary, #exam) code {
+#summary code {
   background: #f6efdc;
   color: #8a3b12;
   border-radius: 6px;
@@ -297,20 +297,20 @@
   font-size: 0.88em;
 }
 
-:is(#summary, #exam) ul,
-:is(#summary, #exam) ol {
+#summary ul,
+#summary ol {
   list-style: none;
   margin: 8px 0;
   padding: 0;
 }
 
-:is(#summary, #exam) ul ul,
-:is(#summary, #exam) ol ul,
-:is(#summary, #exam) ul ol {
+#summary ul ul,
+#summary ol ul,
+#summary ul ol {
   margin: 4px 0 2px;
 }
 
-:is(#summary, #exam) li {
+#summary li {
   position: relative;
   padding-left: 20px;
   margin: 6px 0;
@@ -318,7 +318,7 @@
   overflow-wrap: anywhere;
 }
 
-:is(#summary, #exam) ul > li::before {
+#summary ul > li::before {
   content: "";
   position: absolute;
   left: 4px;
@@ -329,7 +329,7 @@
   background: #e8590c;
 }
 
-:is(#summary, #exam) ul ul > li::before {
+#summary ul ul > li::before {
   background: transparent;
   border: 2px solid #c9a24b;
   width: 6px;
@@ -337,16 +337,16 @@
   top: 0.72em;
 }
 
-:is(#summary, #exam) ol {
+#summary ol {
   counter-reset: item;
 }
 
-:is(#summary, #exam) ol > li {
+#summary ol > li {
   counter-increment: item;
   padding-left: 28px;
 }
 
-:is(#summary, #exam) ol > li::before {
+#summary ol > li::before {
   content: counter(item);
   position: absolute;
   left: 0;
@@ -362,12 +362,12 @@
   font-weight: 700;
 }
 
-:is(#summary, #exam) li.suppl {
+#summary li.suppl {
   color: #7a7260;
   font-size: 0.94em;
 }
 
-:is(#summary, #exam) li.suppl::before {
+#summary li.suppl::before {
   background: transparent !important;
   border: 2px dashed #c9bd9c !important;
 }
@@ -431,13 +431,13 @@
   -webkit-overflow-scrolling: touch;
 }
 
-:is(#summary, #exam) table {
+#summary table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
 }
 
-:is(#summary, #exam) th {
+#summary th {
   padding: 10px 12px;
   text-align: left;
   background: #2b2b2b;
@@ -447,7 +447,7 @@
   overflow-wrap: anywhere;
 }
 
-:is(#summary, #exam) td {
+#summary td {
   padding: 10px 12px;
   border-top: 1px solid #eee7d4;
   vertical-align: top;
@@ -455,17 +455,17 @@
   overflow-wrap: anywhere;
 }
 
-:is(#summary, #exam) td code {
+#summary td code {
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-all;
 }
 
-:is(#summary, #exam) tbody tr:nth-child(even) td {
+#summary tbody tr:nth-child(even) td {
   background: #fbf8ef;
 }
 
-:is(#summary, #exam) td:first-child {
+#summary td:first-child {
   font-weight: 700;
   color: #1c1c1c;
   min-width: 6em;
@@ -473,7 +473,7 @@
   overflow-wrap: normal;
 }
 
-:is(#summary, #exam) th:first-child {
+#summary th:first-child {
   min-width: 6em;
   word-break: keep-all;
   overflow-wrap: normal;
@@ -523,6 +523,7 @@
 }
 
 .code-card pre {
+  tab-size: 4;
   margin: 0;
   padding: 14px 14px 16px;
   background: transparent;
@@ -535,7 +536,7 @@
   border-radius: 0;
 }
 
-:is(#summary, #exam) .code-card pre code {
+#summary .code-card pre code {
   display: block;
   background: none;
   color: inherit;
@@ -704,7 +705,7 @@
   opacity: 0.38;
 }
 
-:is(#summary, #exam) .dg p,
+#summary .dg p,
 #dg-modal p {
   margin: 0;
   line-height: inherit;
@@ -712,19 +713,19 @@
   overflow-wrap: normal;
 }
 
-:is(#summary, #exam) .dg-svg path.flowchart-link,
+#summary .dg-svg path.flowchart-link,
 #dg-modal .dg-svg path.flowchart-link {
   stroke: #d8cdb0;
   stroke-width: 2.2px;
 }
 
-:is(#summary, #exam) .dg-svg .arrowheadPath,
+#summary .dg-svg .arrowheadPath,
 #dg-modal .dg-svg .arrowheadPath {
   fill: #ffd08a;
   stroke: #ffd08a;
 }
 
-:is(#summary, #exam) .dg-svg .cluster rect,
+#summary .dg-svg .cluster rect,
 #dg-modal .dg-svg .cluster rect {
   fill: rgba(255, 255, 255, 0.035);
   stroke: #6b6150;
@@ -734,11 +735,11 @@
   ry: 16px;
 }
 
-:is(#summary, #exam) .dg-svg g.node rect,
-:is(#summary, #exam) .dg-svg g.node polygon,
-:is(#summary, #exam) .dg-svg g.node path,
-:is(#summary, #exam) .dg-svg g.node circle,
-:is(#summary, #exam) .dg-svg g.node ellipse,
+#summary .dg-svg g.node rect,
+#summary .dg-svg g.node polygon,
+#summary .dg-svg g.node path,
+#summary .dg-svg g.node circle,
+#summary .dg-svg g.node ellipse,
 #dg-modal .dg-svg g.node rect,
 #dg-modal .dg-svg g.node polygon,
 #dg-modal .dg-svg g.node path,
@@ -749,25 +750,25 @@
   ry: 12px;
 }
 
-:is(#summary, #exam) .dg-svg g.node.dg-c0 :is(rect, polygon, path, circle, ellipse),
+#summary .dg-svg g.node.dg-c0 :is(rect, polygon, path, circle, ellipse),
 #dg-modal .dg-svg g.node.dg-c0 :is(rect, polygon, path, circle, ellipse) {
   fill: #3d2a18;
   stroke: #ff9a4d;
 }
 
-:is(#summary, #exam) .dg-svg g.node.dg-c1 :is(rect, polygon, path, circle, ellipse),
+#summary .dg-svg g.node.dg-c1 :is(rect, polygon, path, circle, ellipse),
 #dg-modal .dg-svg g.node.dg-c1 :is(rect, polygon, path, circle, ellipse) {
   fill: #183a2a;
   stroke: #4cc38a;
 }
 
-:is(#summary, #exam) .dg-svg g.node.dg-c2 :is(rect, polygon, path, circle, ellipse),
+#summary .dg-svg g.node.dg-c2 :is(rect, polygon, path, circle, ellipse),
 #dg-modal .dg-svg g.node.dg-c2 :is(rect, polygon, path, circle, ellipse) {
   fill: #1a2a42;
   stroke: #5aa2ff;
 }
 
-:is(#summary, #exam) .dg-svg g.node.dg-c3 :is(rect, polygon, path, circle, ellipse),
+#summary .dg-svg g.node.dg-c3 :is(rect, polygon, path, circle, ellipse),
 #dg-modal .dg-svg g.node.dg-c3 :is(rect, polygon, path, circle, ellipse) {
   fill: #2c2342;
   stroke: #a98bff;
@@ -799,7 +800,7 @@
 }
 
 :is(#summary, #dg-modal) .dg-svg .labelBox,
-:is(#summary, #exam) .dg-svg .note {
+#summary .dg-svg .note {
   stroke-width: 1.4px;
 }
 
@@ -857,7 +858,7 @@
   }
 }
 
-:is(#sum-pager, #exam-pager) {
+#sum-pager {
   display: flex;
   gap: 10px;
   max-width: 780px;
@@ -901,7 +902,7 @@
   color: #8a3b2f;
 }
 
-:is(#sum-sheet, #exam-sheet) {
+#sum-sheet {
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -943,7 +944,7 @@
   cursor: pointer;
 }
 
-:is(#sum-sheet-list, #exam-sheet-list) {
+#sum-sheet-list {
   overflow-y: auto;
   padding: 4px 10px 14px;
 }
@@ -1048,12 +1049,29 @@
   margin: 0;
 }
 
+.summary-image {
+  margin: 20px 0;
+}
+
+.summary-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 8px;
+}
+
+.summary-image figcaption {
+  margin-top: 8px;
+  text-align: center;
+}
+
 @media (min-width: 700px) {
-  :is(#summary, #exam) {
+  #summary {
     font-size: 16px;
   }
 
-  :is(#sum-article, #exam-article) {
+  #sum-article {
     padding-top: 22px;
   }
 

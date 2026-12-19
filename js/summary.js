@@ -2,8 +2,8 @@ import { splitParts } from "./markdown.js";
 import { renderPart } from "./summary-render.js";
 import { loadMermaid, renderDiagram, layoutDiagram, setPlaying } from "./diagram.js";
 
-const SOURCE_URLS = ["summary/flink_summary.md", "summary/spark_summary.md"];
-const PART_LABELS = ["Flink", "Spark"];
+const SOURCE_URLS = ["summary/final_exam_summary.md"];
+const PART_LABELS = ["Airflow", "Elasticsearch"];
 const ZOOM_STEP = 1.25;
 const ZOOM_MIN = 0.4;
 const ZOOM_MAX = 3;

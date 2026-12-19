@@ -1,4 +1,5 @@
 export const SUBJECTS = [
+  ["airflow", "Airflow"],
   ["flink", "Flink"],
   ["spark", "Spark"],
 ];
@@ -6,6 +7,7 @@ export const SUBJECTS = [
 export function subjectOf(card) {
   if (!card.source) return null;
   const lower = card.source.toLowerCase();
+  if (lower.includes("airflow")) return "airflow";
   const found = SUBJECTS.find(([key]) => lower.includes(`_${key}_`));
   return found ? found[0] : null;
 }
