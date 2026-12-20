@@ -110,6 +110,7 @@ const mixed = () => [src("flink", 1), src("spark", 1), src("flink", 2), src("spa
 
 test("subjectOf는 출처 파일명에서 과목을 읽는다", () => {
   assert.equal(subjectOf({ source: "마지막 과목평가 준비 · Airflow §1.1" }), "airflow");
+  assert.equal(subjectOf({ source: "마지막 과목평가 준비 · Elasticsearch §2.1" }), "elasticsearch");
   assert.equal(subjectOf(src("spark", 1)), "spark");
   assert.equal(subjectOf(src("flink", 1)), "flink");
   assert.equal(subjectOf(q("multiple", 1)), null);
@@ -117,7 +118,7 @@ test("subjectOf는 출처 파일명에서 과목을 읽는다", () => {
 
 test("setSubject는 과목으로 거르고 subjectCounts를 센다", () => {
   const d = createDeck(mixed(), identityRng);
-  assert.deepEqual(d.subjectCounts(), { all: 4, airflow: 0, flink: 2, spark: 2 });
+  assert.deepEqual(d.subjectCounts(), { all: 4, airflow: 0, elasticsearch: 0, flink: 2, spark: 2 });
   assert.equal(d.setSubject("spark"), true);
   assert.deepEqual(d.cards().map((c) => c.question), ["spark1", "spark2"]);
   assert.equal(d.index(), 0);

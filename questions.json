@@ -406,5 +406,413 @@
     "question": "Connection과 Hook의 역할을 각각 설명해 보세요.",
     "answer": "Connection은 외부 시스템에 연결할 설정을 관리하고, Hook은 그 설정을 사용해 실제 데이터 전송이나 외부 시스템과의 상호작용을 수행한다.",
     "explanation": "Operator가 외부 시스템과 작업할 때 Hook을 활용하며, Hook은 Connection의 연결 설정을 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.17"
+  },
+  {
+    "type": "multiple",
+    "question": "정보 검색에서 역색인(Inverted Index)이 저장하는 구조는 무엇인가?",
+    "choices": [
+      "문서 ID 순서대로 전체 문장을 압축한 구조",
+      "키워드와 해당 키워드가 포함된 문서 목록을 매핑한 구조",
+      "사용자 검색 로그를 시간순으로 기록한 구조",
+      "데이터베이스 테이블의 외래 키 관계 구조"
+    ],
+    "answer": 1,
+    "explanation": "역색인은 단어(키워드)를 기준으로 해당 단어가 포함된 문서 목록을 저장해 빠른 검색을 가능하게 한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+  },
+  {
+    "type": "multiple",
+    "question": "TF-IDF를 개선한 가중치 기반 검색 알고리즘으로, Elasticsearch의 기본 유사도 점수 계산에 쓰이는 것은?",
+    "choices": [
+      "BM25",
+      "B-Tree",
+      "PageRank",
+      "K-Means"
+    ],
+    "answer": 0,
+    "explanation": "BM25는 TF-IDF를 개선한 가중치 기반 검색 알고리즘으로, 검색 정확도를 높이고 기본 `_score` 계산에 사용된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+  },
+  {
+    "type": "multiple",
+    "question": "기존 RDB에서 `LIKE '%검색어%'` 방식으로 검색할 때의 문제점으로 옳지 않은 것은?",
+    "choices": [
+      "대량 데이터에서 성능 문제가 발생한다",
+      "쿼리가 복잡해진다",
+      "스펠링 오류나 유사 검색이 어렵다",
+      "자동으로 형태소 분석과 오타 보정이 적용된다"
+    ],
+    "answer": 3,
+    "explanation": "RDB의 LIKE 검색은 대량 데이터에서 비효율적이고 스펠링 오류나 유사 검색을 지원하지 못한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch와 RDBMS의 개념을 올바르게 짝지은 것은?",
+    "choices": [
+      "Index - Row, Document - Table",
+      "Document - Column, Field - Row",
+      "Index - Table, Document - Row, Field - Column, Mapping - Schema",
+      "Mapping - Row, Field - Table"
+    ],
+    "answer": 2,
+    "explanation": "Elasticsearch의 Index는 Table, Document는 Row, Field는 Column, Mapping은 Schema에 대응한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch에서 Replica Shard의 역할로 가장 적절한 것은?",
+    "choices": [
+      "원본 문서를 압축해 삭제하는 역할",
+      "장애 시 데이터 손실을 방지하고 검색 부하를 분산해 성능을 높이는 역할",
+      "인덱스의 매핑 스키마만 따로 저장하는 역할",
+      "클라이언트 인증 토큰을 발급하는 역할"
+    ],
+    "answer": 1,
+    "explanation": "Replica Shard는 Primary Shard의 복제본으로, 고가용성(장애 복구)과 읽기/검색 성능 향상 역할을 한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch에서 준실시간 검색(NRT)이 가능한 이유로 옳은 것은?",
+    "choices": [
+      "모든 쓰기 요청을 동기적으로 디스크에 즉시 반영하기 때문이다",
+      "메모리 버퍼링, 비동기 색인 처리, Lucene 엔진 최적화를 활용하기 때문이다",
+      "색인 중에는 모든 검색 요청을 차단하기 때문이다",
+      "세그먼트를 매번 덮어쓰기 방식으로 수정하기 때문이다"
+    ],
+    "answer": 1,
+    "explanation": "메모리 기반 버퍼링과 비동기 색인 처리, Lucene 최적화를 통해 검색과 색인을 동시에 수행하며 준실시간 검색을 제공한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+  },
+  {
+    "type": "multiple",
+    "question": "Apache Lucene의 세그먼트(Segment)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "한 번 생성된 세그먼트는 불변(Immutable)이며 직접 수정되지 않는다",
+      "하나의 클러스터 전체에 세그먼트는 단 하나만 존재한다",
+      "문서가 수정되면 기존 세그먼트 내부 값을 직접 덮어쓴다",
+      "세그먼트는 색인이 끝날 때까지 검색할 수 없도록 모든 검색을 중단한다"
+    ],
+    "answer": 0,
+    "explanation": "세그먼트는 불변 구조라서 동시성 확보, 빠른 색인, 검색 중단 없는 안정적인 색인이 가능하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.3"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch에서 문서를 업데이트할 때 내부적으로 일어나는 처리 방식으로 옳은 것은?",
+    "choices": [
+      "기존 세그먼트의 필드를 제자리에서 직접 수정한다",
+      "기존 문서를 논리적 삭제(플래그) 처리하고 변경된 문서를 새 버전으로 다시 색인한다",
+      "인덱스 전체를 삭제한 뒤 처음부터 다시 생성한다",
+      "업데이트 즉시 디스크에서 기존 문서를 물리적으로 제거한다"
+    ],
+    "answer": 1,
+    "explanation": "문서와 세그먼트는 불변이므로 기존 문서는 논리적 삭제 표시만 하고 새 문서를 색인하며, 물리적 제거는 이후 Segment Merge에서 수행된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch에서 새로 색인된 데이터를 세그먼트로 만들어 검색 가능하게 만드는 과정은?",
+    "choices": [
+      "Flush",
+      "Merge",
+      "Refresh",
+      "Rollover"
+    ],
+    "answer": 2,
+    "explanation": "Refresh는 메모리 버퍼의 새로 색인된 데이터를 세그먼트 형태로 만들어 검색 대상에 포함시키는 과정이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch에서 Flush의 주된 역할은 무엇인가?",
+    "choices": [
+      "작은 세그먼트들을 하나로 병합해 검색 속도를 높인다",
+      "새로운 세그먼트를 디스크 기준으로 안정적인 상태로 저장·확정해 장애 복구 부담을 줄인다",
+      "클러스터의 마스터 노드를 새로 선출한다",
+      "사용하지 않는 인덱스를 자동으로 삭제한다"
+    ],
+    "answer": 1,
+    "explanation": "Flush는 현재까지의 변경 내용을 디스크에 확정 저장하여 장애 발생 시 복구해야 할 작업량을 줄인다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+  },
+  {
+    "type": "multiple",
+    "question": "Document CRUD 중 Upsert 연산의 동작으로 올바른 것은?",
+    "choices": [
+      "문서가 존재할 때만 삭제한다",
+      "문서가 존재하면 업데이트하고, 없으면 새 문서를 생성한다",
+      "문서가 이미 존재하면 오류를 반환한다",
+      "모든 문서를 읽기 전용으로 전환한다"
+    ],
+    "answer": 1,
+    "explanation": "Upsert는 Update와 Insert를 결합한 연산으로, 해당 ID의 문서 유무에 따라 수정 또는 신규 생성을 수행한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+  },
+  {
+    "type": "multiple",
+    "question": "문서를 색인(Indexing)하기 전에 필터링, 변환, 텍스트 정규화 등 전처리를 수행하는 노드 유형은?",
+    "choices": [
+      "Master Node",
+      "Data Node",
+      "Ingest Node",
+      "Coordinating Node"
+    ],
+    "answer": 2,
+    "explanation": "Ingest Node는 색인 전 데이터 정제 및 변환을 담당하며, CPU·메모리 사용량이 높아 Data Node와 분리 운영을 권장한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "클라이언트 요청을 적절한 샤드로 라우팅하고, 분산된 검색 결과를 취합해 반환하는 노드 역할은?",
+    "choices": [
+      "Coordinating Node",
+      "Master Node",
+      "Ingest Node",
+      "Voting-only Node"
+    ],
+    "answer": 0,
+    "explanation": "Coordinating Node는 클라이언트 요청을 라우팅하고 여러 노드에 분산된 검색 부하를 균형 있게 처리한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "Primary Shard와 Replica Shard의 개수 변경에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "Primary Shard와 Replica Shard 모두 운영 중 언제든 자유롭게 변경할 수 있다",
+      "Primary Shard는 인덱스 생성 후 기본 변경이 불가하지만, Replica 개수는 언제든 변경할 수 있다",
+      "Replica Shard는 인덱스 생성 후 변경할 수 없고 Primary Shard만 변경할 수 있다",
+      "Primary Shard와 Replica Shard 모두 한 번 설정하면 절대 변경할 수 없다"
+    ],
+    "answer": 1,
+    "explanation": "Primary Shard 수는 처음 인덱스 생성 시점 이후 기본적으로 변경할 수 없으며, Replica 수는 언제든 변경 가능하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch Replication에서 샤드 배치 및 고려사항으로 옳은 것은?",
+    "choices": [
+      "같은 샤드의 Primary와 Replica는 반드시 같은 노드에 저장해야 한다",
+      "같은 샤드의 Primary와 Replica는 같은 노드에 저장할 수 없다",
+      "Replica를 늘릴수록 디스크와 네트워크 자원 소모가 줄어든다",
+      "쓰기 연산은 Replica에서 먼저 수행한 뒤 Primary로 복제된다"
+    ],
+    "answer": 1,
+    "explanation": "장애 시 데이터 손실을 막기 위해 동일 샤드의 Primary와 Replica는 서로 다른 노드에 배치되며, 쓰기는 Primary에서 Replica로 복제된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "클러스터 내부 구성요소 중 어떤 노드가 어떤 샤드를 보유하고 있는지 관리하는 것은?",
+    "choices": [
+      "Gateway",
+      "Discovery Module",
+      "Routing Table",
+      "Index Template"
+    ],
+    "answer": 2,
+    "explanation": "Routing Table은 노드별 샤드 위치를 관리하며, Coordinating Node가 요청을 적절한 샤드로 전달할 때 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "클러스터 운영에서 정적 제어(Static)와 동적 제어(Dynamic)의 차이로 옳은 것은?",
+    "choices": [
+      "정적 제어는 REST API로 즉시 반영되고, 동적 제어는 재시작이 필요하다",
+      "정적 제어는 설정 파일 등을 수정해 재시작 후 반영되고, 동적 제어는 실행 중 REST API로 실시간 반영된다",
+      "정적 제어와 동적 제어 모두 반드시 클러스터 전체를 재시작해야 한다",
+      "동적 제어는 `node.name`과 `cluster.name` 변경에만 사용된다"
+    ],
+    "answer": 1,
+    "explanation": "정적 제어는 노드 시작 시 결정되어 재시작이 필요하고, 동적 제어는 실행 중 REST API로 즉시 반영된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "Quorum 기반 마스터 선출에서 운영 환경의 `master-eligible` 노드 구성 권장안으로 옳은 것은?",
+    "choices": [
+      "1개만 두는 것이 가장 안전하다",
+      "2개(짝수)로 구성하면 1개 장애를 허용할 수 있다",
+      "3개 이상의 홀수 구성을 권장한다",
+      "`cluster.initial_master_nodes`는 운영 중에도 항상 유지해야 한다"
+    ],
+    "answer": 2,
+    "explanation": "운영 환경에서는 장애 허용을 위해 3개 이상의 홀수 구성을 권장하며(3개 시 1개 장애 허용), `cluster.initial_master_nodes`는 최초 부트스트랩 후 제거한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "Index Alias를 이용한 무중단 인덱스 교체에서 다운타임 없이 인덱스를 전환하는 핵심 단계는?",
+    "choices": [
+      "기존 인덱스를 먼저 삭제한 뒤 새 인덱스를 생성한다",
+      "하나의 `POST _aliases` 요청으로 기존 인덱스 `remove`와 새 인덱스 `add`를 원자적으로 동시 수행한다",
+      "클러스터를 잠시 중단하고 `elasticsearch.yml`을 수정한다",
+      "새 인덱스에 `is_write_index: false`를 지정한다"
+    ],
+    "answer": 1,
+    "explanation": "단일 `POST _aliases` 요청 안에서 기존 인덱스 제거와 새 인덱스 추가를 동시에 처리하면 애플리케이션 중단 없이 인덱스를 교체할 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "ILM(Index Lifecycle Management)에서 인덱스 크기나 문서 수 등의 조건 충족 시 새 쓰기 인덱스를 자동 생성하고 전환하는 기능은?",
+    "choices": [
+      "Sharding",
+      "Rollover",
+      "Flushing",
+      "Boosting"
+    ],
+    "answer": 1,
+    "explanation": "Rollover는 조건 충족 시 새 쓰기 인덱스를 자동 생성하고 Alias의 쓰기 대상(`is_write_index`)을 새 인덱스로 옮긴다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "매핑의 `dynamic` 파라미터 옵션 중 정의되지 않은 새 필드가 들어왔을 때 오류(예외)를 발생시키는 값은?",
+    "choices": [
+      "`true`",
+      "`false`",
+      "`runtime`",
+      "`strict`"
+    ],
+    "answer": 3,
+    "explanation": "`strict`는 새로운 필드가 감지되면 예외를 발생시킨다. `false`는 무시, `runtime`은 색인 없이 쿼리 시 로드한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "multiple",
+    "question": "정렬(Sorting), 집계(Aggregation), 정확한 일치(Exact Match) 필터링에 가장 적합한 문자열 필드 타입은?",
+    "choices": [
+      "`text`",
+      "`keyword`",
+      "`match_only_text`",
+      "`search_as_you_type`"
+    ],
+    "answer": 1,
+    "explanation": "`keyword`는 분석기를 적용하지 않고 원문 그대로 저장해 정확 일치, 정렬, 집계, 필터링에 최적화되어 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "multiple",
+    "question": "주로 로그 분석에 사용되며, 전체 텍스트 쿼리는 가능하지만 연관성 점수(`_score`)를 매기지 않아 저장 공간을 절약하는 필드 타입은?",
+    "choices": [
+      "`constant_keyword`",
+      "`wildcard`",
+      "`match_only_text`",
+      "`nested`"
+    ],
+    "answer": 2,
+    "explanation": "`match_only_text`는 `keyword`와 `text`의 중간 단계로, 점수를 계산하지 않아 정렬이나 집계가 불필요한 로그 분석에서 공간을 절약한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "multiple",
+    "question": "정렬·집계 시 사용되는 `doc_values`와 `fielddata`에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "`doc_values`는 디스크 기반 컬럼 저장 방식으로 메모리 사용량을 줄이며 비텍스트 필드에서 기본 활성화된다",
+      "`fielddata`는 디스크 기반이라 메모리 부담이 전혀 없다",
+      "`doc_values`는 `text` 필드에서만 사용할 수 있다",
+      "`text` 필드 정렬 시 `keyword`보다 `fielddata: true` 사용이 항상 권장된다"
+    ],
+    "answer": 0,
+    "explanation": "`fielddata`는 `text` 필드를 힙 메모리에 올려 부담이 크므로, 디스크 기반 `doc_values`를 쓰는 `keyword` 타입(또는 Multi-fields) 사용이 권장된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.8"
+  },
+  {
+    "type": "multiple",
+    "question": "Analyzer 파이프라인의 올바른 처리 순서와 구성요소 개수 제한은?",
+    "choices": [
+      "Tokenizer(복수) → Character Filter(1개) → Token Filter(복수)",
+      "Character Filter(0개 이상) → Tokenizer(반드시 1개) → Token Filter(0개 이상)",
+      "Token Filter(0개 이상) → Tokenizer(0개 이상) → Character Filter(1개)",
+      "Character Filter(1개) → Token Filter(1개) → Tokenizer(1개)"
+    ],
+    "answer": 1,
+    "explanation": "Analyzer는 Character Filter(0개 이상) → Tokenizer(반드시 1개) → Token Filter(0개 이상) 순서로 동작한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "multiple",
+    "question": "한국어 Nori 분석기의 `nori_tokenizer`에서 복합명사의 원형과 분해된 단어를 모두 유지하는 `decompound_mode` 옵션은?",
+    "choices": [
+      "`none`",
+      "`discard`",
+      "`mixed`",
+      "`strict`"
+    ],
+    "answer": 2,
+    "explanation": "`decompound_mode`에서 `mixed`는 원형과 분해된 단어를 모두 유지하고, `discard`는 분해된 형태만 유지하며, `none`은 분해하지 않는다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "multiple",
+    "question": "Query DSL에서 `multi_match` 쿼리의 `type` 중 여러 필드를 하나의 가상 필드처럼 취급해 검색어의 각 토큰이 서로 다른 필드에 나뉘어 있어도 매칭하는 옵션은?",
+    "choices": [
+      "`best_fields`",
+      "`most_fields`",
+      "`cross_fields`",
+      "`phrase_prefix`"
+    ],
+    "answer": 2,
+    "explanation": "`cross_fields`는 여러 필드를 하나의 가상 필드처럼 검색하므로 이름·주소처럼 여러 필드가 하나의 의미를 이룰 때 유용하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "multiple",
+    "question": "Boolean Query(`bool`)의 네 가지 절 중 `_score`를 계산하지 않고 조건 일치 여부만 빠르게 판단하며 캐싱을 활용할 수 있는 절은?",
+    "choices": [
+      "`must`",
+      "`should`",
+      "`filter`",
+      "`match`"
+    ],
+    "answer": 2,
+    "explanation": "`filter` 절은 Filter Context로 동작해 유사도 점수를 계산하지 않으며, 결과 캐싱을 통해 검색 성능을 최적화할 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "short",
+    "question": "키워드별로 해당 키워드가 포함된 문서 목록을 매핑해 저장함으로써 빠른 문서 검색을 가능하게 하는 자료구조는?",
+    "answer": "역색인(Inverted Index)",
+    "explanation": "Elasticsearch가 기본적으로 사용하는 인덱스 구조로, 문서 중심의 Forward Index와 대비된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+  },
+  {
+    "type": "short",
+    "question": "Apache Lucene에서 색인된 문서를 저장하는 불변(Immutable)의 최소 단위는 무엇인가?",
+    "answer": "세그먼트(Segment)",
+    "explanation": "하나의 샤드는 여러 개의 세그먼트로 구성되며, 불변성 덕분에 검색 중단 없는 색인과 동시성을 확보한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.3"
+  },
+  {
+    "type": "short",
+    "question": "분산 시스템에서 마스터 선출이나 클러스터 상태 확정 등 중요한 의사결정이 이루어지기 위해 필요한 최소 노드 수(투표 구성 노드의 과반수)를 무엇이라 하는가?",
+    "answer": "Quorum(정족수)",
+    "explanation": "예를 들어 3노드 구성에서는 2대 이상이 정상이어야 Quorum을 충족해 클러스터가 정상 동작한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "short",
+    "question": "데이터를 접근 빈도와 중요도에 따라 Hot, Warm, Cold 계층으로 나누어 저장·관리하는 클러스터 배포 전략은?",
+    "answer": "데이터 티어링(Data Tiering)",
+    "explanation": "ILM과 함께 활용해 최신 데이터는 고성능 노드에, 오래된 데이터는 저비용 저장소에 자동 배치한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "short",
+    "question": "Elasticsearch에서 한국어 형태소 및 복합명사 분석을 위해 별도 플러그인(`analysis-nori`)으로 설치해 사용하는 분석기는?",
+    "answer": "Nori(노리) 분석기",
+    "explanation": "`nori_tokenizer`와 `nori_part_of_speech`, `nori_readingform`, `nori_number` 등의 토큰 필터를 제공한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "short",
+    "question": "Full-text 검색에서 단어 순서를 유지한 채 구문(phrase)을 검색하는 쿼리 이름은?",
+    "answer": "match_phrase",
+    "explanation": "마지막 단어를 접두어(prefix)로 처리해 자동완성 형태로 쓸 때는 `match_phrase_prefix`를 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "short",
+    "question": "JSON 객체 배열이 평탄화(Flattening)되어 서로 다른 배열 요소 값이 교차 매칭되는 문제를 막기 위해 사용하는 필드 타입 및 쿼리는?",
+    "answer": "nested",
+    "explanation": "매핑 시 `\"type\": \"nested\"`로 선언하고 `nested` 쿼리로 조회해야 같은 배열 요소 내부의 필드 관계가 유지된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "short",
+    "question": "Aggregation(집계) 쿼리에서 개별 문서(`hits`)는 반환하지 않고 집계 결과(`aggregations`)만 효율적으로 받기 위해 설정하는 옵션은?",
+    "answer": "\"size\": 0",
+    "explanation": "문서 목록 전송 비용을 줄이고 통계·그룹화 결과만 받아볼 때 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.11"
+  },
+  {
+    "type": "essay",
+    "question": "Elasticsearch에서 Refresh, Flush, Segment Merge의 역할을 각각 간단히 설명해 보세요.",
+    "answer": "Refresh는 새로 색인된 데이터를 세그먼트로 만들어 검색 가능하게 하고, Flush는 세그먼트를 디스크에 확정 저장해 장애 복구 부담을 줄이며, Segment Merge는 늘어난 작은 세그먼트를 병합해 검색 성능을 최적화하고 논리적 삭제 문서를 물리적으로 제거한다.",
+    "explanation": "세그먼트의 불변(Immutable) 구조와 준실시간 검색(NRT)을 이해하는 핵심 흐름이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+  },
+  {
+    "type": "essay",
+    "question": "Mapping에서 `text` 타입과 `keyword` 타입의 차이와 각각의 주 용도를 설명해 보세요.",
+    "answer": "`text`는 분석기(Analyzer)를 적용해 토큰으로 분리하므로 전문 검색과 연관성 점수 기반 검색에 쓰이고, `keyword`는 분석 없이 원문 그대로 저장해 정확한 일치 검색, 정렬, 집계, 필터링에 쓰인다.",
+    "explanation": "하나의 필드에 두 기능이 모두 필요하면 `text` 아래에 `fields.keyword`를 두는 Multi-fields 패턴을 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "essay",
+    "question": "색인 시 동의어 처리(`analyzer`)와 검색 시 동의어 처리(`search_analyzer`)의 장단점을 비교해 보세요.",
+    "answer": "색인 시 처리는 검색 속도가 빠르지만 색인 크기가 커지고 동의어 추가 시 전체 재색인이 필요하다. 반면 검색 시 처리는 재색인 없이 동의어를 변경할 수 있지만 검색 비용이 늘어나고 파일 사전 변경 시 `_reload_search_analyzers`와 캐시 정리가 필요하다.",
+    "explanation": "운영 중 동의어 사전 변경 빈도와 검색 지연 시간 간의 트레이드오프를 고려해 선택한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "essay",
+    "question": "Query Context와 Filter Context의 차이를 `_score`와 캐싱 관점에서 설명해 보세요.",
+    "answer": "Query Context는 문서와 검색어의 유사도 점수(`_score`)를 계산하며 캐싱되지 않는다. 반면 Filter Context는 조건 일치 여부(True/False)만 판단해 `_score`를 계산하지 않고, 결과를 캐싱할 수 있어 성능 최적화에 유리하다.",
+    "explanation": "구조화 필드의 정확한 조건(`term`, `terms`, `range`)은 `bool.filter`의 Filter Context에 두는 것이 일반적이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
   }
 ]

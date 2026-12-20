@@ -1,5 +1,5 @@
 import { parseQuestions } from "./validate.js";
-import { createDeck, SUBJECTS } from "./deck.js";
+import { createDeck, SUBJECTS } from "./deck.js?v=airflow-es-2";
 import { renderCard } from "./render.js";
 import { bindInput } from "./input.js";
 import { playTransition, playDeal } from "./animate.js";
