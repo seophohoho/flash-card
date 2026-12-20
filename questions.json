@@ -9,7 +9,7 @@
       "웹 페이지 디자인"
     ],
     "answer": 1,
-    "explanation": "Airflow는 Python 기반으로 배치 워크플로우를 자동화하고 실행 일정을 관리한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.1"
+    "explanation": "Airflow는 Python 기반으로 배치 프로세스를 관리하고 데이터 파이프라인을 자동화·스케줄링하는 워크플로우 오케스트레이션 도구다.\n• 1·3·4번(이미지 편집, 문서 번역, 웹 페이지 디자인)은 Airflow의 목적인 배치 워크플로우 자동화·스케줄링과 무관하다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.1"
   },
   {
     "type": "multiple",
@@ -21,7 +21,7 @@
       "Python"
     ],
     "answer": 3,
-    "explanation": "개념 정리에서 Airflow는 Python 기반 도구로 소개된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.1"
+    "explanation": "Airflow는 `Python` 기반 도구로, DAG 파일과 커스텀 Operator·Sensor 등을 Python 코드로 작성한다.\n• 1·2·3번(Java, SQL, C++)은 Airflow의 DAG 작성 기반 언어가 아니다(단, Operator 내부에서 SQL 실행이나 Spark 제출 등은 가능).\n\n출처: 마지막 과목평가 준비 · Airflow §1.1"
   },
   {
     "type": "multiple",
@@ -33,7 +33,7 @@
       "모든 작업을 사람이 직접 실행해야 한다"
     ],
     "answer": 0,
-    "explanation": "DAG로 Task 간 의존성을 정의하고 Web UI에서 상태를 확인할 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.2"
+    "explanation": "Airflow는 DAG 기반 의존성 관리로 Task 실행 순서를 명확히 설정할 수 있으며, Web UI 모니터링과 재시도·알림 기능을 제공한다.\n• 2번: Web UI의 Log View로 실행 로그를 확인할 수 있다.\n• 3번: 실패 시 자동 재시도(Retry) 및 알림 설정을 지원한다.\n• 4번: 스케줄에 따른 자동 실행과 이벤트 기반 실행을 지원한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.2"
   },
   {
     "type": "multiple",
@@ -45,7 +45,7 @@
       "데이터 적재 순서 관리"
     ],
     "answer": 2,
-    "explanation": "Airflow는 배치 워크플로우 관리 도구이며, 실시간 데이터 처리에는 적합하지 않다고 정리되어 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.3"
+    "explanation": "Airflow는 일정량의 데이터를 모아 처리하는 배치 프로세스 관리 도구이므로 실시간 데이터 처리에는 적합하지 않다.\n• 1번(정기 리포트 생성): Business Operations 대표 활용 사례다.\n• 2·4번(배치 작업 스케줄링, 데이터 적재 순서 관리): ETL/ELT 배치 파이프라인에서 Airflow의 핵심 용도다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.3"
   },
   {
     "type": "multiple",
@@ -57,7 +57,7 @@
       "삭제 → 적재 → 변환"
     ],
     "answer": 0,
-    "explanation": "ETL은 Extract(수집), Transform(변환), Load(적재) 순서다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.4"
+    "explanation": "ETL은 Extract(수집) → Transform(변환) → Load(적재) 순서로 데이터를 파이프라인에서 처리한다.\n• 2·3·4번: 모두 단계 순서가 잘못되었고, ETL에는 '삭제' 단계가 포함되지 않는다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.4"
   },
   {
     "type": "multiple",
@@ -69,7 +69,7 @@
       "작업 연결에 순환 구조가 없다"
     ],
     "answer": 3,
-    "explanation": "DAG는 방향이 있고 순환하지 않는 그래프로 Task의 실행 순서를 표현한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+    "explanation": "DAG(Directed Acyclic Graph)에서 비순환(Acyclic)은 순환(loop) 구조가 없어 무한 실행을 방지한다는 뜻이다.\n• 1번: 방향성(Directed)에 따라 정해진 순서로 실행된다.\n• 2번: 하나의 DAG 안에 여러 Task를 노드로 구성할 수 있다.\n• 3번: 의존성에 따라 순차 실행과 병렬 실행을 조합한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
   },
   {
     "type": "multiple",
@@ -81,7 +81,7 @@
       "Web UI의 색상 설정"
     ],
     "answer": 1,
-    "explanation": "Task는 DAG의 한 노드에 해당하는 개별 작업이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+    "explanation": "Task는 DAG 내에서 하나의 노드로 존재하는 개별 작업 단위이며, Operator로 정의하고 재시도·실행 시간 제한을 설정할 수 있다.\n• 1번(전체 서버 목록), 3번(데이터 저장 파일 형식), 4번(Web UI 색상 설정)은 Task의 정의와 무관하다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
   },
   {
     "type": "multiple",
@@ -93,7 +93,7 @@
       "Connection"
     ],
     "answer": 2,
-    "explanation": "Scheduler는 DAG 파일을 파싱하고 DAG 및 Task를 모니터링하며 실행을 스케줄링한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+    "explanation": "Scheduler는 DAG Directory를 주기적으로 스캔해 DAG 파일을 파싱하고, DAG Run과 Task Instance 상태를 관리하며 Executor에게 실행을 요청한다.\n• 1번(Webserver): Meta DB의 데이터를 가져와 웹 UI로 보여주고 사용자와 상호작용한다.\n• 2번(Meta DB): DAG, Task Instance, Variable, Connection 등의 메타데이터를 저장한다.\n• 4번(Connection): 외부 시스템(DB, API 등) 연결 설정을 관리한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
   },
   {
     "type": "multiple",
@@ -105,7 +105,7 @@
       "DAG Directory"
     ],
     "answer": 0,
-    "explanation": "Executor는 실행 대기 중인 Task Instance를 실제로 실행한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+    "explanation": "Executor는 Scheduler가 생성하는 서브 프로세스로, Queue에 들어온 Task Instance를 실제로 실행한다(Sequential, Local, Celery, Kubernetes 등).\n• 2번(Variable): 여러 DAG가 공유하는 전역 설정 변수다.\n• 3번(XCom): Task 간 작은 데이터를 주고받는 기능이다.\n• 4번(DAG Directory): Python으로 작성된 DAG 파일이 저장되는 공간(`$AIRFLOW/dags/`)이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
   },
   {
     "type": "multiple",
@@ -117,7 +117,7 @@
       "Meta DB"
     ],
     "answer": 3,
-    "explanation": "Meta DB에는 Airflow의 여러 컴포넌트가 사용하는 정보가 저장된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+    "explanation": "Meta DB는 DAG, DAG Run, Task Instance, Variables, Connections 등 Airflow 여러 컴포넌트가 공유하는 메타데이터를 저장한다.\n• 1번(Graph View): Web UI에서 Task 간 의존성 그래프를 시각화하는 화면이다.\n• 2번(Hook): Connection을 사용해 외부 시스템과 실제로 통신하는 객체다.\n• 3번(Empty Operator): 실제 작업 없이 DAG의 논리적 흐름을 잡는 오퍼레이터다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
   },
   {
     "type": "multiple",
@@ -129,7 +129,7 @@
       "Empty Operator"
     ],
     "answer": 1,
-    "explanation": "PythonOperator는 Python 함수를 실행한다. BashOperator는 Bash 명령, EmailOperator는 이메일 전송에 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.6"
+    "explanation": "`PythonOperator`는 지정한 Python 함수를 Task로 실행하는 Action Operator다.\n• 1번(`EmailOperator`): 이메일 전송 작업을 수행한다.\n• 3번(`BashOperator`): Bash 셸 명령어를 실행한다.\n• 4번(`Empty Operator`): 실제 작업 실행 없이 DAG의 논리적 흐름만 구성한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.6"
   },
   {
     "type": "multiple",
@@ -141,7 +141,7 @@
       "BashOperator"
     ],
     "answer": 2,
-    "explanation": "Empty Operator는 실제 작업 없이 DAG의 논리적인 흐름을 구성할 때 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.6"
+    "explanation": "`Empty Operator`는 실제 작업을 수행하지 않고 분기 합류나 시작/종료 지점 등 DAG의 논리적 흐름을 구성할 때 사용한다.\n• 1번(`PythonOperator`): Python 함수를 실행한다.\n• 2번(`EmailOperator`): 이메일을 전송한다.\n• 4번(`BashOperator`): Bash 명령어를 실행한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.6"
   },
   {
     "type": "multiple",
@@ -153,7 +153,7 @@
       "DAGs View"
     ],
     "answer": 0,
-    "explanation": "Graph View는 DAG 내부 Task의 관계와 의존성을 시각적으로 보여 준다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
+    "explanation": "Graph View는 DAG 내부 Task들의 Upstream/Downstream 의존성 구조를 그래프로 표현하고 실행 상태를 색상으로 구분한다.\n• 2번(Log View): 실행된 Task의 상세 로그를 확인해 디버깅하는 화면이다.\n• 3번(Gantt Chart): 각 Task의 실행 시간을 막대로 시각화해 병렬 실행과 병목을 분석한다.\n• 4번(DAGs View): 등록된 모든 DAG 목록과 활성/일시정지 상태를 조회하는 기본 화면이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
   },
   {
     "type": "multiple",
@@ -165,7 +165,7 @@
       "Log View"
     ],
     "answer": 3,
-    "explanation": "Log View에서 실행 로그를 읽고 오류 원인을 분석할 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
+    "explanation": "Log View는 실행된 Task의 로그를 확인해 오류 원인을 분석하고 재시도 여부를 결정하는 데 활용한다.\n• 1번(DAGs View): 등록된 전체 DAG 목록과 상태를 조회한다.\n• 2번(Gantt Chart): Task별 실행 시간을 비교해 병렬 실행 및 병목 구간을 분석한다.\n• 3번(Graph View): Task 간 의존성(Upstream/Downstream) 구조를 그래프로 확인한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
   },
   {
     "type": "multiple",
@@ -177,7 +177,7 @@
       "task_2는 실행하지 않음"
     ],
     "answer": 2,
-    "explanation": "`>>`로 의존성을 지정하면 앞의 Task가 완료된 뒤 다음 Task가 실행된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+    "explanation": "`>>` 연산자는 왼쪽(Upstream) Task가 완료된 뒤 오른쪽(Downstream) Task를 순차 실행(Linear Dependency)하도록 연결한다.\n• 1번: `task_2` 뒤 `task_1`을 실행하려면 `task_2 >> task_1` 또는 `task_1 << task_2`를 써야 한다.\n• 2번: 병렬 실행은 `task_1 >> [task_2, task_3]`처럼 리스트로 연결한다.\n• 4번: `task_1`이 성공하면 `task_2`도 이어서 실행된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
   },
   {
     "type": "multiple",
@@ -189,7 +189,7 @@
       "task_1을 다시 실행"
     ],
     "answer": 1,
-    "explanation": "task_2와 task_3는 모두 task_1의 Downstream이며 병렬 실행 관계로 연결된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+    "explanation": "`task_1 >> [task_2, task_3]`은 `task_1` 완료 후 `task_2`와 `task_3`를 동시에(병렬로) 실행하는 다중 Task 연결이다.\n• 1·3번: 리스트에 포함된 두 Task 중 하나만 실행되는 것이 아니라 둘 다 실행 대상이다.\n• 4번: DAG는 비순환 구조이므로 `task_1`을 다시 실행하지 않는다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
   },
   {
     "type": "multiple",
@@ -201,7 +201,7 @@
       "모든 Upstream Task가 스킵"
     ],
     "answer": 0,
-    "explanation": "기본 규칙은 앞선 모든 Task가 성공해야 다음 Task를 실행하는 all_success다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+    "explanation": "기본 Trigger Rule인 `all_success`는 모든 Upstream Task가 성공해야 다음 Task를 실행한다.\n• 2번(모든 Upstream 실패): `all_failed` 규칙에 해당한다.\n• 3번(최소 1개 실패): `one_failed` 규칙에 해당한다.\n• 4번(모두 스킵): 스킵을 허용하지 않으며, 스킵 없이 실행하는 규칙은 `none_skipped`다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
   },
   {
     "type": "multiple",
@@ -213,7 +213,7 @@
       "매일 자정 자동 실행된다"
     ],
     "answer": 2,
-    "explanation": "개념 정리에서 schedule=None은 자동 실행 없이 수동 실행하는 설정이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+    "explanation": "`schedule=None`으로 설정하면 스케줄러에 의한 자동 실행이 일어나지 않으며, Web UI나 CLI를 통한 수동 실행만 가능하다.\n• 1번(매분 자동 실행): cron 표현식 `\"* * * * *\"`에 해당한다.\n• 2번(매시간 자동 실행): `@hourly`에 해당한다.\n• 4번(매일 자정 자동 실행): `@daily`에 해당한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
   },
   {
     "type": "multiple",
@@ -225,7 +225,7 @@
       "매일 자정 실행"
     ],
     "answer": 3,
-    "explanation": "@daily는 매일 자정(00:00)에 실행하는 스케줄 예약어다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+    "explanation": "`@daily`는 매일 자정(00:00)에 실행되는 스케줄 예약어다.\n• 1번(매시간 실행): `@hourly`에 해당한다.\n• 2번(매주 일요일 00:00): `@weekly`에 해당한다.\n• 3번(매월 1일 00:00): `@monthly`에 해당한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
   },
   {
     "type": "multiple",
@@ -237,7 +237,7 @@
       "@once"
     ],
     "answer": 1,
-    "explanation": "catchup=True이면 start_date 이후의 과거 미실행 구간을 자동으로 처리한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+    "explanation": "`catchup=True`로 설정하면 `start_date` 이후 누락된 과거의 Logical Date 구간을 자동으로 실행해 채운다.\n• 1번(`schedule=None`): 자동 실행 없이 수동 실행만 허용한다.\n• 3번(`catchup=False`): 과거 미실행 구간은 건너뛰고 가장 최신 실행 기간부터만 실행한다.\n• 4번(`@once`): DAG을 한 번만 실행하는 스케줄 예약어다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
   },
   {
     "type": "multiple",
@@ -249,7 +249,7 @@
       "DAG의 로그를 숨긴다"
     ],
     "answer": 0,
-    "explanation": "Sensor는 파일 도착이나 외부 작업 완료 등 조건이 만족될 때까지 대기하는 Task다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.10"
+    "explanation": "Sensor는 파일 도착, 외부 시스템 완료, 다른 DAG 종료 등 특정 조건이 만족될 때까지 대기하다가 `poke()`가 `True`를 반환하면 성공으로 종료되는 Operator다.\n• 2·3·4번(Task 삭제, 강제 실패, 로그 숨김)은 Sensor의 역할과 무관하다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.10"
   },
   {
     "type": "multiple",
@@ -261,7 +261,7 @@
       "TaskGroup"
     ],
     "answer": 2,
-    "explanation": "ExternalTaskSensor는 다른 DAG의 Task 완료를 감지해 DAG 간 의존성을 연결한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.11"
+    "explanation": "`ExternalTaskSensor`는 다른 DAG의 특정 Task 완료를 감지해 데이터 의존성이 있는 DAG 간 순서(예: 적재 DAG → 분석 DAG)를 연결한다.\n• 1번(`PythonOperator`): Python 함수를 실행하는 Action Operator다.\n• 2번(`Variable`): 여러 DAG가 공유하는 전역 설정값이다.\n• 4번(`TaskGroup`): 하나의 DAG 안에서 여러 Task를 논리적으로 묶어 관리하는 기능이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.11"
   },
   {
     "type": "multiple",
@@ -273,7 +273,7 @@
       "Scheduler"
     ],
     "answer": 1,
-    "explanation": "XCom은 Task 간 데이터 전달에 사용하며, 주로 문자열이나 숫자처럼 작은 데이터를 주고받는다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
+    "explanation": "XCom(Cross-Communication)은 같은 DAG Run 내 Task 간에 문자열·숫자 등 작은 크기의 데이터를 주고받는 기능이다(DataFrame 같은 대용량 데이터는 부적합).\n• 1번(`Connection`): 외부 DB·API 등 시스템 연결 설정을 관리한다.\n• 3번(`Graph View`): Task 의존성을 시각화하는 Web UI 화면이다.\n• 4번(`Scheduler`): DAG 파일을 파싱하고 실행을 스케줄링하는 컴포넌트다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
   },
   {
     "type": "multiple",
@@ -285,7 +285,7 @@
       "@task"
     ],
     "answer": 3,
-    "explanation": "@task 데코레이터를 사용하면 Python 함수를 간단히 Airflow Task로 정의할 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.13"
+    "explanation": "`@task` 데코레이터를 사용하면 일반 Python 함수를 간결하게 Airflow Task로 변환하고 의존성도 직관적으로 정의할 수 있다.\n• 1·2·3번(`@daily`, `@hourly`, `@once`): 모두 데코레이터가 아니라 DAG 실행 주기를 지정하는 스케줄 예약어다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.13"
   },
   {
     "type": "multiple",
@@ -297,7 +297,7 @@
       "Gantt Chart"
     ],
     "answer": 0,
-    "explanation": "Variable은 여러 DAG와 Task가 공유하는 설정값을 저장하는 데 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.14"
+    "explanation": "`Variable`은 여러 DAG와 Task가 공통으로 사용하는 설정값을 Meta DB에 Key-Value로 저장·공유하는 전역 변수다.\n• 2번(`XCom`): 하나의 DAG Run 안에서 Task 간 데이터를 전달할 때만 사용한다(다른 DAG Run과 공유 불가).\n• 3번(`Log View`): 실행 로그를 확인하는 UI 화면이다.\n• 4번(`Gantt Chart`): Task별 실행 시간을 시각화하는 UI 화면이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.14"
   },
   {
     "type": "multiple",
@@ -309,7 +309,7 @@
       "항상 Failed"
     ],
     "answer": 2,
-    "explanation": "BranchOperator가 선택하지 않은 Task는 자동으로 Skipped 상태가 된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.16"
+    "explanation": "`BranchOperator`(`BranchPythonOperator`)로 조건 분기를 수행하면 선택된 경로만 실행되고 선택되지 않은 Task는 자동으로 `Skipped` 상태가 된다.\n• 1번(Success): 실제로 성공 완료된 Task의 상태다.\n• 2번(Running): 현재 실행 중인 Task의 상태다.\n• 4번(Failed): 실행 중 오류가 발생한 Task의 상태다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.16"
   },
   {
     "type": "multiple",
@@ -321,7 +321,7 @@
       "Gantt Chart"
     ],
     "answer": 1,
-    "explanation": "Connection은 Airflow가 외부 시스템에 연결하는 데 필요한 설정을 관리한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.17"
+    "explanation": "`Connection`은 Airflow가 외부 DB, API, 클라우드 서비스 등에 접속하기 위한 연결 설정을 Web UI나 환경 변수로 관리하는 기능이다.\n• 1번(`TaskGroup`): DAG 내 여러 Task를 논리적으로 그룹화한다.\n• 3번(`XCom`): 같은 DAG Run 내 Task 간 작은 데이터를 전달한다.\n• 4번(`Gantt Chart`): Task 실행 시간을 시각화해 병목을 분석한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.17"
   },
   {
     "type": "multiple",
@@ -333,79 +333,79 @@
       "일정량의 데이터를 모아서 한꺼번에 처리"
     ],
     "answer": 3,
-    "explanation": "배치 처리는 데이터를 모아서 한꺼번에 처리하는 방식이며, ETL 파이프라인 등에 활용된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.18"
+    "explanation": "배치 처리는 일정량의 데이터를 모아 일정 시간 단위로 한꺼번에 처리하는 방식으로, ETL 파이프라인과 데이터 웨어하우스 적재 등에 적합하다.\n• 1번(즉시 한 건씩 처리): 실시간 스트림 처리(Stream Processing)에 대한 설명이다.\n• 2번(저장 없이 삭제): 배치 처리는 처리 결과를 목적지에 적재·저장한다.\n• 3번(반드시 수동 실행): DAG 스케줄링을 통해 자동 실행하는 것이 핵심 장점이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.18"
   },
   {
     "type": "short",
     "question": "Airflow에서 Task 간 실행 순서를 정의하는 방향성 비순환 그래프의 이름은?",
     "answer": "DAG",
-    "explanation": "DAG는 작업의 실행 순서와 의존성을 나타내는 핵심 구조다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+    "explanation": "DAG(Directed Acyclic Graph)는 방향성(정해진 순서)과 비순환성(무한 루프 방지)을 가지며, 각 노드가 개별 작업 단위인 Task에 해당한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
   },
   {
     "type": "short",
     "question": "Task별 실행 시간을 시각화해 오래 걸리는 작업을 찾는 차트는?",
     "answer": "Gantt Chart(간트 차트)",
-    "explanation": "간트 차트에서는 Task의 실행 시간을 비교하고 병렬 실행을 분석할 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
+    "explanation": "Gantt Chart는 Task 실행 시간을 비교하고 병렬 실행을 분석해 오래 걸리는 병목 Task를 찾아 최적화할 때 활용한다. 의존성 그래프는 Graph View, 날짜별 이력은 Tree View다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
   },
   {
     "type": "short",
     "question": "과거의 특정 날짜 구간을 수동으로 다시 실행하여 누락 데이터를 복구하는 작업은?",
     "answer": "Backfill(백필)",
-    "explanation": "Backfill은 누락이나 오류가 발생한 과거 구간을 수동으로 처리하는 작업이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+    "explanation": "Backfill은 `airflow dags backfill` 명령으로 특정 과거 날짜 범위를 수동 재실행해 데이터를 복구하는 작업이다. `start_date` 이후 누락 실행을 자동으로 채우는 설정은 `Catchup`과 구분한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
   },
   {
     "type": "short",
     "question": "Sensor에서 조건이 만족되었는지 확인하고 True 또는 False를 반환하는 메서드는?",
     "answer": "poke(context)",
-    "explanation": "Sensor의 poke()가 True를 반환하면 조건이 충족되어 성공으로 판단한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.10"
+    "explanation": "모든 Sensor는 `BaseSensorOperator`를 상속하며, 커스텀 Sensor 작성 시 `__init__()`(설정 정의)과 `poke(context)`(조건 확인 후 True/False 반환)를 구현한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.10"
   },
   {
     "type": "short",
     "question": "XCom에 값을 저장하는 메서드는?",
     "answer": "xcom_push",
-    "explanation": "저장은 xcom_push, 조회는 xcom_pull을 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
+    "explanation": "`task_instance.xcom_push(key, value)`로 Key-Value 형태로 저장하며, `PythonOperator`에서는 함수의 `return` 값이 자동으로 XCom에 등록된다. 조회는 `xcom_pull`을 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
   },
   {
     "type": "short",
     "question": "XCom에서 다른 Task가 저장한 값을 가져오는 메서드는?",
     "answer": "xcom_pull",
-    "explanation": "xcom_pull에서 task_ids와 key 등을 지정해 값을 가져온다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
+    "explanation": "`task_instance.xcom_pull(task_ids, key)`로 이전 Task가 저장한 값을 가져온다. XCom은 같은 DAG Run 내에서만 유지되며 대용량 DataFrame 공유에는 적합하지 않다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
   },
   {
     "type": "short",
     "question": "DAG 안의 여러 Task를 논리적으로 묶어 관리하는 기능은?",
     "answer": "TaskGroup",
-    "explanation": "TaskGroup은 비슷한 작업을 묶어 복잡한 DAG의 가독성과 유지보수성을 높인다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.16"
+    "explanation": "TaskGroup은 비슷한 성격의 Task를 하나의 그룹으로 묶어 복잡한 DAG의 가독성과 유지보수성을 높이며, Web UI에서도 그룹 단위로 시각화할 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.16"
   },
   {
     "type": "short",
     "question": "Airflow DAG에서 Spark 애플리케이션을 제출하고 실행하는 전용 Operator는?",
     "answer": "SparkSubmitOperator",
-    "explanation": "SparkSubmitOperator를 이용하면 Spark 작업을 Airflow의 스케줄링과 추적 대상에 포함할 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.19"
+    "explanation": "`SparkSubmitOperator`는 Standalone·YARN·Kubernetes 등의 Spark 클러스터에 `.py`, `.jar`, `.scala` 파일을 제출해 기존 `spark-submit` CLI 작업을 DAG 태스크로 통합·스케줄링한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.19"
   },
   {
     "type": "essay",
     "question": "워크플로우 오케스트레이션을 한 문장으로 설명해 보세요.",
     "answer": "작업을 정해진 순서에 따라 실행하고 자동화하는 기능이다.",
-    "explanation": "핵심은 여러 작업의 실행 순서를 정하고 자동으로 수행하는 것이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.1"
+    "explanation": "Airflow는 단순 주기 실행(Cron)의 한계를 넘어 DAG로 작업 간 의존성·실행 순서를 정의하고, 모니터링·재시도·알림까지 자동화하는 워크플로우 오케스트레이션 도구다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.1"
   },
   {
     "type": "essay",
     "question": "Upstream Task와 Downstream Task의 차이를 간단히 설명해 보세요.",
     "answer": "Upstream은 현재 Task보다 앞서 실행되는 Task이고, Downstream은 뒤에 실행되는 Task다.",
-    "explanation": "두 용어는 Task 간 의존성에서 앞선 작업과 뒤따르는 작업을 구분한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+    "explanation": "`task_1 >> task_2`에서 `task_1`이 Upstream, `task_2`가 Downstream이다. Trigger Rule(`all_success` 등)도 Upstream Task들의 실행 결과에 따라 Downstream 실행 여부를 결정한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
   },
   {
     "type": "essay",
     "question": "XCom과 Variable은 각각 어떤 용도로 쓰는지 설명해 보세요.",
     "answer": "XCom은 Task 간 데이터 전달에, Variable은 여러 DAG가 공유하는 설정값 저장에 사용한다.",
-    "explanation": "Task가 주고받는 작은 값은 XCom, 여러 DAG에서 공통으로 쓰는 설정은 Variable로 구분하면 된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.15"
+    "explanation": "XCom은 하나의 DAG Run 안에서 Task 간 작은 데이터를 전달할 때 쓰며 다른 DAG Run과 공유되지 않는다. 반면 Variable은 Meta DB에 저장되어 여러 DAG에서 공통 상수·설정값으로 재사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.15"
   },
   {
     "type": "essay",
     "question": "Connection과 Hook의 역할을 각각 설명해 보세요.",
     "answer": "Connection은 외부 시스템에 연결할 설정을 관리하고, Hook은 그 설정을 사용해 실제 데이터 전송이나 외부 시스템과의 상호작용을 수행한다.",
-    "explanation": "Operator가 외부 시스템과 작업할 때 Hook을 활용하며, Hook은 Connection의 연결 설정을 사용한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.17"
+    "explanation": "Connection은 접속 정보(호스트, 인증 등)를 보관하는 설정 객체이고, Hook은 그 Connection을 이용해 실제 쿼리 실행·데이터 송수신을 수행한다. Operator는 내부적으로 Hook을 호출해 작업을 처리한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.17"
   },
   {
     "type": "multiple",
@@ -417,7 +417,7 @@
       "데이터베이스 테이블의 외래 키 관계 구조"
     ],
     "answer": 1,
-    "explanation": "역색인은 단어(키워드)를 기준으로 해당 단어가 포함된 문서 목록을 저장해 빠른 검색을 가능하게 한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+    "explanation": "역색인(Inverted Index)은 단어(Term)를 중심으로 해당 키워드가 포함된 문서 목록을 매핑해 저장하므로 검색 시 관련 문서를 매우 빠르게 찾는다.\n• 1번(문서 ID별 문장 저장): 문서 중심 구조는 정방향 인덱스(Forward Index)에 가깝고 전체 순회가 필요해 검색이 느리다.\n• 3번(검색 로그 기록), 4번(RDB 외래 키): 역색인의 자료구조 정의와 무관하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
   },
   {
     "type": "multiple",
@@ -429,7 +429,7 @@
       "K-Means"
     ],
     "answer": 0,
-    "explanation": "BM25는 TF-IDF를 개선한 가중치 기반 검색 알고리즘으로, 검색 정확도를 높이고 기본 `_score` 계산에 사용된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+    "explanation": "BM25는 TF-IDF를 개선한 가중치 기반 검색 알고리즘으로, Elasticsearch의 기본 유사도 점수(`_score`) 계산에 사용된다.\n• 2번(B-Tree): RDB에서 주로 사용하는 트리 기반 인덱스 구조다.\n• 3번(PageRank): 웹 페이지 간 링크 구조로 중요도를 계산하는 알고리즘이다.\n• 4번(K-Means): 데이터를 K개 군집으로 묶는 비지도 학습 클러스터링 알고리즘이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
   },
   {
     "type": "multiple",
@@ -441,7 +441,7 @@
       "자동으로 형태소 분석과 오타 보정이 적용된다"
     ],
     "answer": 3,
-    "explanation": "RDB의 LIKE 검색은 대량 데이터에서 비효율적이고 스펠링 오류나 유사 검색을 지원하지 못한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+    "explanation": "RDB의 `LIKE '%...%'` 검색은 형태소 분석이나 스펠링 오류·유사 검색을 자동으로 지원하지 못하며, 이를 해결하기 위해 Elasticsearch가 등장했다.\n• 1·2·3번: 모두 대량 데이터 환경에서 RDB `LIKE` 검색이 가지는 대표적인 한계점이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
   },
   {
     "type": "multiple",
@@ -453,7 +453,7 @@
       "Mapping - Row, Field - Table"
     ],
     "answer": 2,
-    "explanation": "Elasticsearch의 Index는 Table, Document는 Row, Field는 Column, Mapping은 Schema에 대응한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+    "explanation": "Elasticsearch의 Index는 RDBMS의 Table, Document는 Row, Field는 Column, Mapping은 Schema에 각각 대응한다.\n• 1번: Index와 Document가 반대로 짝지어졌다.\n• 2번: Document는 Row, Field는 Column이다.\n• 4번: Mapping은 Schema, Field는 Column에 대응한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
   },
   {
     "type": "multiple",
@@ -465,7 +465,7 @@
       "클라이언트 인증 토큰을 발급하는 역할"
     ],
     "answer": 1,
-    "explanation": "Replica Shard는 Primary Shard의 복제본으로, 고가용성(장애 복구)과 읽기/검색 성능 향상 역할을 한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+    "explanation": "Replica Shard는 Primary Shard의 복제본으로, 노드 장애 시 데이터 손실을 방지(고가용성)하고 읽기/검색 요청을 분산 처리해 성능을 높인다.\n• 1번(원본 압축 삭제), 3번(매핑 스키마 전용 저장), 4번(인증 토큰 발급)은 Replica Shard의 역할이 아니다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
   },
   {
     "type": "multiple",
@@ -477,7 +477,7 @@
       "세그먼트를 매번 덮어쓰기 방식으로 수정하기 때문이다"
     ],
     "answer": 1,
-    "explanation": "메모리 기반 버퍼링과 비동기 색인 처리, Lucene 최적화를 통해 검색과 색인을 동시에 수행하며 준실시간 검색을 제공한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+    "explanation": "Elasticsearch는 메모리 버퍼에 새 문서를 저장하고 일정 주기로 세그먼트를 생성하는 비동기 색인 처리와 Lucene 최적화를 통해 검색과 색인을 동시에 수행하는 준실시간(NRT) 검색을 제공한다.\n• 1번: 동기식 즉시 디스크 반영이 아니라 메모리 버퍼링 후 비동기 처리한다.\n• 3번: 색인 중에도 기존 세그먼트로 검색을 중단 없이 계속 수행한다.\n• 4번: 세그먼트는 불변(Immutable)이라 덮어쓰기 수정하지 않고 새로 추가한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
   },
   {
     "type": "multiple",
@@ -489,7 +489,7 @@
       "세그먼트는 색인이 끝날 때까지 검색할 수 없도록 모든 검색을 중단한다"
     ],
     "answer": 0,
-    "explanation": "세그먼트는 불변 구조라서 동시성 확보, 빠른 색인, 검색 중단 없는 안정적인 색인이 가능하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.3"
+    "explanation": "Lucene의 세그먼트는 색인된 문서를 저장하는 최소 단위이며 불변(Immutable) 구조라서 동시성 확보, 빠른 색인, 검색 중단 없는 안정적 색인이 가능하다.\n• 2번: 하나의 샤드(Shard)가 여러 개의 세그먼트로 구성된다.\n• 3번: 직접 덮어쓰지 않고 기존 문서에 삭제 플래그를 표시한 뒤 새 문서를 다시 색인한다.\n• 4번: 기존 세그먼트는 그대로 유지되므로 검색 중단 없이 색인할 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.3"
   },
   {
     "type": "multiple",
@@ -501,7 +501,7 @@
       "업데이트 즉시 디스크에서 기존 문서를 물리적으로 제거한다"
     ],
     "answer": 1,
-    "explanation": "문서와 세그먼트는 불변이므로 기존 문서는 논리적 삭제 표시만 하고 새 문서를 색인하며, 물리적 제거는 이후 Segment Merge에서 수행된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+    "explanation": "문서와 세그먼트는 불변(Immutable)이므로 업데이트 시 기존 문서 조회 → 변경 반영 → 새 버전 색인 → 기존 문서 논리적 삭제(Logical Deletion) → 이후 Segment Merge에서 물리적 제거 순서로 처리된다.\n• 1번: 불변 구조라 제자리 수정하지 않는다.\n• 3번: 문서 업데이트를 위해 인덱스 전체를 삭제·재생성하지 않는다(필드 타입 변경 시에만 재색인).\n• 4번: 즉시 물리 삭제하지 않고 삭제 플래그만 표시한 뒤 Segment Merge 시 공간을 회수한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
   },
   {
     "type": "multiple",
@@ -513,7 +513,7 @@
       "Rollover"
     ],
     "answer": 2,
-    "explanation": "Refresh는 메모리 버퍼의 새로 색인된 데이터를 세그먼트 형태로 만들어 검색 대상에 포함시키는 과정이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+    "explanation": "Refresh는 메모리 버퍼에 쌓인 새로 색인된 데이터를 세그먼트 형태로 만들어 검색 대상에 포함시키는 과정이다.\n• 1번(Flush): 세그먼트를 디스크 기준으로 안정적인 상태에 저장·확정해 장애 복구 부담을 줄이는 과정이다.\n• 2번(Merge): 증가한 작은 세그먼트들을 백그라운드에서 병합해 검색 성능을 최적화하고 삭제 문서를 물리 제거한다.\n• 4번(Rollover): ILM에서 크기·문서 수 조건 충족 시 새 쓰기 인덱스를 생성·전환하는 기능이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
   },
   {
     "type": "multiple",
@@ -525,7 +525,7 @@
       "사용하지 않는 인덱스를 자동으로 삭제한다"
     ],
     "answer": 1,
-    "explanation": "Flush는 현재까지의 변경 내용을 디스크에 확정 저장하여 장애 발생 시 복구해야 할 작업량을 줄인다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+    "explanation": "Flush는 현재까지의 변경 내용과 새 세그먼트를 디스크에 안정적으로 확정 저장하여 장애 발생 시 복구해야 할 작업량을 줄인다.\n• 1번(작은 세그먼트 병합): Segment Merge의 역할이다.\n• 3번(마스터 선출): Master-eligible 노드들의 Quorum 기반 투표로 수행된다.\n• 4번(오래된 인덱스 자동 삭제): ILM(Index Lifecycle Management) 정책의 역할이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
   },
   {
     "type": "multiple",
@@ -537,7 +537,7 @@
       "모든 문서를 읽기 전용으로 전환한다"
     ],
     "answer": 1,
-    "explanation": "Upsert는 Update와 Insert를 결합한 연산으로, 해당 ID의 문서 유무에 따라 수정 또는 신규 생성을 수행한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+    "explanation": "Upsert는 Update와 Insert를 결합한 연산으로, 해당 ID의 문서가 있으면 업데이트하고 없으면 새 문서를 생성한다(`doc_as_upsert: true`).\n• 1번(존재 시 삭제): `DELETE` 요청에 해당한다.\n• 3번(존재 시 오류): Upsert는 기존 문서가 있으면 오류 대신 업데이트를 수행한다.\n• 4번(읽기 전용 전환): Upsert와 무관한 설명이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
   },
   {
     "type": "multiple",
@@ -549,7 +549,7 @@
       "Coordinating Node"
     ],
     "answer": 2,
-    "explanation": "Ingest Node는 색인 전 데이터 정제 및 변환을 담당하며, CPU·메모리 사용량이 높아 Data Node와 분리 운영을 권장한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+    "explanation": "Ingest Node는 색인(Indexing) 전에 필드 추가/삭제, 날짜 변환, 텍스트 정규화 등 데이터 전처리를 수행해 Data Node의 부하를 줄인다(리소스 사용량이 높아 분리 운영 권장).\n• 1번(Master Node): 클러스터 상태 관리, 인덱스 생성/삭제, 샤드 할당 등 클러스터 전체를 관리한다.\n• 2번(Data Node): 실제 데이터를 저장하고 CRUD, 색인, 검색, 집계 작업을 수행한다.\n• 4번(Coordinating Node): 클라이언트 요청을 라우팅하고 분산 검색 결과를 취합한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
   },
   {
     "type": "multiple",
@@ -561,7 +561,7 @@
       "Voting-only Node"
     ],
     "answer": 0,
-    "explanation": "Coordinating Node는 클라이언트 요청을 라우팅하고 여러 노드에 분산된 검색 부하를 균형 있게 처리한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+    "explanation": "Coordinating Node는 클라이언트 요청을 적절한 샤드로 라우팅하고, 각 샤드에서 돌아온 검색 결과를 취합(Merge)·정렬(Sort)해 반환한다.\n• 2번(Master Node): 인덱스 생성/삭제, 노드 상태 관리, 샤드 할당 등 클러스터 메타데이터를 관리한다.\n• 3번(Ingest Node): 색인 전 데이터 필터링·변환·정제를 수행한다.\n• 4번(Voting-only Node): 마스터 선출 투표와 Quorum에만 참여하며 active master로 선출되지 않는 노드다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
   },
   {
     "type": "multiple",
@@ -573,7 +573,7 @@
       "Primary Shard와 Replica Shard 모두 한 번 설정하면 절대 변경할 수 없다"
     ],
     "answer": 1,
-    "explanation": "Primary Shard 수는 처음 인덱스 생성 시점 이후 기본적으로 변경할 수 없으며, Replica 수는 언제든 변경 가능하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+    "explanation": "Primary Shard 개수는 처음 인덱스 생성 시점에 설정한 뒤 기본적으로 변경할 수 없지만, Replica Shard 개수는 운영 중 언제든지 동적으로 변경할 수 있다.\n• 1·3·4번: Primary는 생성 후 변경 불가, Replica는 언제든 변경 가능이라는 핵심 규칙과 어긋난다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
   },
   {
     "type": "multiple",
@@ -585,7 +585,7 @@
       "쓰기 연산은 Replica에서 먼저 수행한 뒤 Primary로 복제된다"
     ],
     "answer": 1,
-    "explanation": "장애 시 데이터 손실을 막기 위해 동일 샤드의 Primary와 Replica는 서로 다른 노드에 배치되며, 쓰기는 Primary에서 Replica로 복제된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+    "explanation": "노드 장애 시 데이터 손실을 방지하기 위해 동일한 샤드의 Primary와 Replica는 절대 같은 노드에 저장할 수 없으므로 충분한 노드 수가 필요하다.\n• 1번: 같은 노드에 두면 해당 노드 장애 시 원본과 복제본을 동시에 잃게 된다.\n• 3번: 복제본을 늘릴수록 안정성은 높아지지만 디스크 저장 공간과 네트워크 트래픽 소모도 커진다(트레이드오프).\n• 4번: 쓰기 연산은 반드시 Primary Shard에서 먼저 수행된 뒤 모든 Replica Shard로 복제된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
   },
   {
     "type": "multiple",
@@ -597,7 +597,7 @@
       "Index Template"
     ],
     "answer": 2,
-    "explanation": "Routing Table은 노드별 샤드 위치를 관리하며, Coordinating Node가 요청을 적절한 샤드로 전달할 때 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+    "explanation": "Routing Table은 클러스터 내에서 어떤 노드가 어떤 샤드를 가지고 있는지 관리하며, Coordinating Node가 요청을 적절한 샤드로 라우팅할 때 참조한다.\n• 1번(Gateway): 클러스터 상태와 데이터를 지속적으로 저장해 노드 장애 시 복구를 지원한다.\n• 2번(Discovery Module): 새 노드의 클러스터 합류와 노드 상태 변경 추적을 담당한다.\n• 4번(Index Template): 특정 이름 패턴의 인덱스에 settings·mappings·alias·ILM 정책을 자동 적용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
   },
   {
     "type": "multiple",
@@ -609,7 +609,7 @@
       "동적 제어는 `node.name`과 `cluster.name` 변경에만 사용된다"
     ],
     "answer": 1,
-    "explanation": "정적 제어는 노드 시작 시 결정되어 재시작이 필요하고, 동적 제어는 실행 중 REST API로 즉시 반영된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+    "explanation": "정적 제어는 `elasticsearch.yml` 등 노드 단위 설정으로 재시작 후 반영되고, 동적 제어는 실행 중 REST API로 클러스터/인덱스 설정을 실시간 즉시 반영한다.\n• 1번: 정적 제어와 동적 제어의 반영 방식이 반대로 설명되었다.\n• 3번: 동적 제어는 재시작 없이 운영 중 즉시 적용된다.\n• 4번: `node.name`과 `cluster.name`은 실행 시 결정되는 대표적인 정적 제어 항목이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   },
   {
     "type": "multiple",
@@ -621,7 +621,7 @@
       "`cluster.initial_master_nodes`는 운영 중에도 항상 유지해야 한다"
     ],
     "answer": 2,
-    "explanation": "운영 환경에서는 장애 허용을 위해 3개 이상의 홀수 구성을 권장하며(3개 시 1개 장애 허용), `cluster.initial_master_nodes`는 최초 부트스트랩 후 제거한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+    "explanation": "운영 환경에서는 장애 허용과 안정적인 과반수(Quorum) 확보를 위해 3개 이상의 홀수 `master-eligible` 노드 구성을 권장한다(3개 기준 1개 노드 장애 허용).\n• 1번(1개): 단일 장애점(SPOF)이 되어 마스터 다운 시 클러스터가 중단된다.\n• 2번(2개 짝수): 짝수 구성 시 하나가 투표 구성에서 자동 제외될 수 있고 2대 중 1대 다운 시 과반수 확보가 어렵다.\n• 4번(`cluster.initial_master_nodes`): 클러스터 최초 부트스트랩 시에만 사용하고 정상 구성 후에는 제거해야 한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   },
   {
     "type": "multiple",
@@ -633,7 +633,7 @@
       "새 인덱스에 `is_write_index: false`를 지정한다"
     ],
     "answer": 1,
-    "explanation": "단일 `POST _aliases` 요청 안에서 기존 인덱스 제거와 새 인덱스 추가를 동시에 처리하면 애플리케이션 중단 없이 인덱스를 교체할 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+    "explanation": "새 인덱스에 데이터를 이관·검증한 뒤 단일 `POST _aliases` 요청 안에서 기존 인덱스 `remove`와 새 인덱스 `add`를 원자적으로 동시 수행하면 애플리케이션 중단 없이 인덱스를 교체할 수 있다.\n• 1번: 기존 인덱스를 먼저 삭제하면 전환 시점에 검색 불가(다운타임)가 발생한다.\n• 3번: Alias 전환은 동적 API 작업이므로 클러스터 중단이나 설정 파일 수정이 필요 없다.\n• 4번: 쓰기를 받을 신규 인덱스에는 `is_write_index: true`를 지정해야 한다(`false`는 읽기 전용).\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   },
   {
     "type": "multiple",
@@ -645,7 +645,7 @@
       "Boosting"
     ],
     "answer": 1,
-    "explanation": "Rollover는 조건 충족 시 새 쓰기 인덱스를 자동 생성하고 Alias의 쓰기 대상(`is_write_index`)을 새 인덱스로 옮긴다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+    "explanation": "Rollover는 인덱스 크기, 문서 수(`max_docs`), 경과 시간 등의 조건이 충족되면 새 쓰기 인덱스를 자동 생성하고 Alias의 쓰기 대상(`is_write_index`)을 새 인덱스로 전환한다(기존 인덱스는 읽기 대상으로 유지).\n• 1번(Sharding): 하나의 인덱스를 여러 샤드로 나누어 분산 저장하는 구조다.\n• 3번(Flushing): 세그먼트를 디스크에 확정 저장하는 작업이다.\n• 4번(Boosting): 특정 조건이나 필드의 검색 점수 가중치를 높이는 기법이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   },
   {
     "type": "multiple",
@@ -657,7 +657,7 @@
       "`strict`"
     ],
     "answer": 3,
-    "explanation": "`strict`는 새로운 필드가 감지되면 예외를 발생시킨다. `false`는 무시, `runtime`은 색인 없이 쿼리 시 로드한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+    "explanation": "`dynamic: \"strict\"`는 매핑에 정의되지 않은 새 필드가 감지되면 색인을 거부하고 오류(예외)를 발생시킨다.\n• 1번(`true`, 기본값): 새 필드를 자동으로 추론해 매핑에 추가한다.\n• 2번(`false`): 새 필드를 무시하고 매핑·색인에 추가하지 않는다.\n• 3번(`runtime`): 새 필드를 색인하지 않고 쿼리 시점에 로드(런타임 필드)한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
   },
   {
     "type": "multiple",
@@ -669,7 +669,7 @@
       "`search_as_you_type`"
     ],
     "answer": 1,
-    "explanation": "`keyword`는 분석기를 적용하지 않고 원문 그대로 저장해 정확 일치, 정렬, 집계, 필터링에 최적화되어 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+    "explanation": "`keyword`는 분석기(Analyzer)를 적용하지 않고 공백·대소문자를 포함해 원문 그대로 저장하므로 정확 일치(Exact Match), 정렬, 집계, 필터링에 최적화되어 있다.\n• 1번(`text`): 분석기로 토큰화하므로 본문·제목 등의 전문 검색에 적합하다.\n• 3번(`match_only_text`): 로그 분석용으로 점수를 매기지 않고 전문 검색만 지원한다.\n• 4번(`search_as_you_type`): shingle과 prefix subfield로 자동완성 검색을 지원하는 타입이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
   },
   {
     "type": "multiple",
@@ -681,7 +681,7 @@
       "`nested`"
     ],
     "answer": 2,
-    "explanation": "`match_only_text`는 `keyword`와 `text`의 중간 단계로, 점수를 계산하지 않아 정렬이나 집계가 불필요한 로그 분석에서 공간을 절약한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+    "explanation": "`match_only_text`는 `keyword`와 `text`의 중간 단계로, 전체 텍스트 쿼리를 지원하되 `_score`를 계산하지 않아 저장 공간을 절약하므로 정렬·집계가 불필요한 로그 분석에 적합하다.\n• 1번(`constant_keyword`): 모든 문서가 동일한 고정 상수 값을 가질 때 쓰며 수정 불가능하다.\n• 2번(`wildcard`): `*`, `?` 등 와일드카드·정규식 패턴 검색에 최적화된 타입이다.\n• 4번(`nested`): JSON 객체 배열 내부 필드 간 관계를 유지하기 위한 계층형 데이터 타입이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
   },
   {
     "type": "multiple",
@@ -693,7 +693,7 @@
       "`text` 필드 정렬 시 `keyword`보다 `fielddata: true` 사용이 항상 권장된다"
     ],
     "answer": 0,
-    "explanation": "`fielddata`는 `text` 필드를 힙 메모리에 올려 부담이 크므로, 디스크 기반 `doc_values`를 쓰는 `keyword` 타입(또는 Multi-fields) 사용이 권장된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.8"
+    "explanation": "`doc_values`는 역색인 환경에서 정렬·집계를 효율적으로 처리하기 위한 디스크 기반 컬럼 저장 구조로, `keyword`·숫자·날짜 같은 비텍스트 필드에서 기본 활성화된다.\n• 2번: `fielddata`는 디스크가 아니라 힙 메모리에 로드하므로 메모리 사용량이 급증할 수 있다.\n• 3번: `doc_values`는 `text` 필드가 아닌 비텍스트 필드에서 사용한다.\n• 4번: `text` 필드 정렬·집계 시 `fielddata: true` 대신 `keyword`(또는 Multi-fields의 `.keyword`) 사용이 권장된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.8"
   },
   {
     "type": "multiple",
@@ -705,7 +705,7 @@
       "Character Filter(1개) → Token Filter(1개) → Tokenizer(1개)"
     ],
     "answer": 1,
-    "explanation": "Analyzer는 Character Filter(0개 이상) → Tokenizer(반드시 1개) → Token Filter(0개 이상) 순서로 동작한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+    "explanation": "Analyzer 파이프라인은 원본 텍스트 전처리(`Character Filter`, 0개 이상) → 토큰 분리(`Tokenizer`, 반드시 1개) → 토큰 가공(`Token Filter`, 0개 이상) 순서로 실행된다.\n• 1·3·4번: 단계 순서가 잘못되었거나 Tokenizer를 복수/0개로 허용해 규칙에 어긋난다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
   },
   {
     "type": "multiple",
@@ -717,7 +717,7 @@
       "`strict`"
     ],
     "answer": 2,
-    "explanation": "`decompound_mode`에서 `mixed`는 원형과 분해된 단어를 모두 유지하고, `discard`는 분해된 형태만 유지하며, `none`은 분해하지 않는다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+    "explanation": "`nori_tokenizer`의 `decompound_mode`에서 `mixed`는 복합명사의 원형과 분해된 단어를 모두 토큰으로 유지한다.\n• 1번(`none`): 복합명사를 분해하지 않고 원형만 유지한다.\n• 2번(`discard`): 원형은 버리고 분해된 단어만 유지한다.\n• 4번(`strict`): `decompound_mode` 옵션이 아니라 매핑의 `dynamic` 파라미터 옵션이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
   },
   {
     "type": "multiple",
@@ -729,7 +729,7 @@
       "`phrase_prefix`"
     ],
     "answer": 2,
-    "explanation": "`cross_fields`는 여러 필드를 하나의 가상 필드처럼 검색하므로 이름·주소처럼 여러 필드가 하나의 의미를 이룰 때 유용하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+    "explanation": "`cross_fields`는 여러 필드를 하나의 가상 필드처럼 취급해 검색어의 각 토큰이 서로 다른 필드에 나뉘어 있어도 매칭되므로 이름·주소 같은 검색에 유용하다.\n• 1번(`best_fields`): 여러 필드 중 하나라도 일치하면 반환하며, `_score`가 가장 높은 필드 기준으로 점수를 결정한다.\n• 2번(`most_fields`): 일치하는 모든 필드의 점수를 합산해 여러 필드에서 나올수록 점수가 높아진다.\n• 4번(`phrase_prefix`): `match_phrase_prefix`처럼 마지막 토큰을 접두어로 매칭하는 방식이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
   },
   {
     "type": "multiple",
@@ -741,78 +741,78 @@
       "`match`"
     ],
     "answer": 2,
-    "explanation": "`filter` 절은 Filter Context로 동작해 유사도 점수를 계산하지 않으며, 결과 캐싱을 통해 검색 성능을 최적화할 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+    "explanation": "`filter` 절은 Filter Context로 동작해 `_score`를 계산하지 않고 조건 일치 여부(True/False)만 빠르게 판단하며 결과 캐싱으로 성능을 최적화한다.\n• 1번(`must`): AND 조건이지만 Query Context라 `_score` 계산에 참여한다.\n• 2번(`should`): OR 조건으로 일치 시 `_score`에 점수를 가산한다.\n• 4번(`match`): `bool`의 절 이름이 아니라 전문 검색을 수행하는 Full-text 쿼리 이름이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
   },
   {
     "type": "short",
     "question": "키워드별로 해당 키워드가 포함된 문서 목록을 매핑해 저장함으로써 빠른 문서 검색을 가능하게 하는 자료구조는?",
     "answer": "역색인(Inverted Index)",
-    "explanation": "Elasticsearch가 기본적으로 사용하는 인덱스 구조로, 문서 중심의 Forward Index와 대비된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+    "explanation": "역색인(Inverted Index)은 단어 중심으로 문서 목록을 저장하는 Elasticsearch의 기본 구조다. 반대로 문서 중심의 정방향 인덱스(Forward Index)는 검색 시 모든 문서를 순회해야 해 속도가 느리다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
   },
   {
     "type": "short",
     "question": "Apache Lucene에서 색인된 문서를 저장하는 불변(Immutable)의 최소 단위는 무엇인가?",
     "answer": "세그먼트(Segment)",
-    "explanation": "하나의 샤드는 여러 개의 세그먼트로 구성되며, 불변성 덕분에 검색 중단 없는 색인과 동시성을 확보한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.3"
+    "explanation": "하나의 샤드는 여러 개의 세그먼트로 구성된다. 불변(Immutable) 구조 덕분에 여러 세그먼트 동시 검색, 빠른 새 세그먼트 추가, 검색 중단 없는 색인이 가능하며, 업데이트 시 논리적 삭제 후 Segment Merge로 정리된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.3"
   },
   {
     "type": "short",
     "question": "분산 시스템에서 마스터 선출이나 클러스터 상태 확정 등 중요한 의사결정이 이루어지기 위해 필요한 최소 노드 수(투표 구성 노드의 과반수)를 무엇이라 하는가?",
     "answer": "Quorum(정족수)",
-    "explanation": "예를 들어 3노드 구성에서는 2대 이상이 정상이어야 Quorum을 충족해 클러스터가 정상 동작한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+    "explanation": "3노드 구성에서는 2대 이상이 정상이어야 Quorum을 충족해 클러스터가 동작한다(1대만 남으면 중단). 장애 허용을 위해 3개 이상의 홀수 구성을 권장하며, 투표 노드의 절반 이상을 동시에 중단하면 안 된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   },
   {
     "type": "short",
     "question": "데이터를 접근 빈도와 중요도에 따라 Hot, Warm, Cold 계층으로 나누어 저장·관리하는 클러스터 배포 전략은?",
     "answer": "데이터 티어링(Data Tiering)",
-    "explanation": "ILM과 함께 활용해 최신 데이터는 고성능 노드에, 오래된 데이터는 저비용 저장소에 자동 배치한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+    "explanation": "자주 쓰는 핫 데이터는 고성능 SSD 노드에, 오래된 데이터는 HDD·원격 저장소에 배치해 비용을 절감하고 성능을 최적화한다. `_tier_preference`로 할당 우선순위를 지정하며 ILM 정책으로 티어 이동을 자동화한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   },
   {
     "type": "short",
     "question": "Elasticsearch에서 한국어 형태소 및 복합명사 분석을 위해 별도 플러그인(`analysis-nori`)으로 설치해 사용하는 분석기는?",
     "answer": "Nori(노리) 분석기",
-    "explanation": "`nori_tokenizer`와 `nori_part_of_speech`, `nori_readingform`, `nori_number` 등의 토큰 필터를 제공한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+    "explanation": "Nori는 기본 패키지가 아니므로 별도 플러그인(`analysis-nori`) 설치가 필요하다. `nori_tokenizer`(옵션: `decompound_mode`, `discard_punctuation`, `user_dictionary`)와 `nori_part_of_speech`, `nori_readingform`, `nori_number` 필터를 제공한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
   },
   {
     "type": "short",
     "question": "Full-text 검색에서 단어 순서를 유지한 채 구문(phrase)을 검색하는 쿼리 이름은?",
     "answer": "match_phrase",
-    "explanation": "마지막 단어를 접두어(prefix)로 처리해 자동완성 형태로 쓸 때는 `match_phrase_prefix`를 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+    "explanation": "`match`는 토큰 포함 여부만 보지만 `match_phrase`는 단어 순서까지 일치해야 매칭된다. 마지막 단어를 접두어(prefix)로 처리해 자동완성처럼 검색할 때는 `match_phrase_prefix`를 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
   },
   {
     "type": "short",
     "question": "JSON 객체 배열이 평탄화(Flattening)되어 서로 다른 배열 요소 값이 교차 매칭되는 문제를 막기 위해 사용하는 필드 타입 및 쿼리는?",
     "answer": "nested",
-    "explanation": "매핑 시 `\"type\": \"nested\"`로 선언하고 `nested` 쿼리로 조회해야 같은 배열 요소 내부의 필드 관계가 유지된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+    "explanation": "기본 Object 매핑은 배열을 평탄화해 서로 다른 요소의 필드가 교차 매칭될 수 있다. 매핑에 `\"type\": \"nested\"`를 지정하고 `nested` 쿼리(`path` + 내부 `query`)로 조회해야 하며, `nested` 필드에 일반 Object 쿼리를 보내면 0건이 반환된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
   },
   {
     "type": "short",
     "question": "Aggregation(집계) 쿼리에서 개별 문서(`hits`)는 반환하지 않고 집계 결과(`aggregations`)만 효율적으로 받기 위해 설정하는 옵션은?",
     "answer": "\"size\": 0",
-    "explanation": "문서 목록 전송 비용을 줄이고 통계·그룹화 결과만 받아볼 때 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.11"
+    "explanation": "`\"size\": 0`을 설정하면 개별 문서 전송 비용을 줄이고 Metric(`sum`, `avg`, `stats` 등)이나 Bucket(`terms`, `range`, `histogram`, `date_histogram`) 집계 결과만 빠르게 받아볼 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.11"
   },
   {
     "type": "essay",
     "question": "Elasticsearch에서 Refresh, Flush, Segment Merge의 역할을 각각 간단히 설명해 보세요.",
     "answer": "Refresh는 새로 색인된 데이터를 세그먼트로 만들어 검색 가능하게 하고, Flush는 세그먼트를 디스크에 확정 저장해 장애 복구 부담을 줄이며, Segment Merge는 늘어난 작은 세그먼트를 병합해 검색 성능을 최적화하고 논리적 삭제 문서를 물리적으로 제거한다.",
-    "explanation": "세그먼트의 불변(Immutable) 구조와 준실시간 검색(NRT)을 이해하는 핵심 흐름이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+    "explanation": "문서가 색인되면 먼저 메모리 버퍼에 쌓였다가 Refresh로 검색 가능한 세그먼트가 되고(NRT), Flush로 디스크에 확정되며, 세그먼트가 늘어나면 백그라운드 Merge로 통합·정리되는 전체 생명주기를 이해하는 것이 핵심이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
   },
   {
     "type": "essay",
     "question": "Mapping에서 `text` 타입과 `keyword` 타입의 차이와 각각의 주 용도를 설명해 보세요.",
     "answer": "`text`는 분석기(Analyzer)를 적용해 토큰으로 분리하므로 전문 검색과 연관성 점수 기반 검색에 쓰이고, `keyword`는 분석 없이 원문 그대로 저장해 정확한 일치 검색, 정렬, 집계, 필터링에 쓰인다.",
-    "explanation": "하나의 필드에 두 기능이 모두 필요하면 `text` 아래에 `fields.keyword`를 두는 Multi-fields 패턴을 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+    "explanation": "`text`는 `fielddata`를 켜지 않는 한 정렬·집계에 부적합하고, `keyword`는 디스크 기반 `doc_values`를 활용해 정렬·집계에 유리하다. 두 기능이 모두 필요하면 `text` 아래에 `fields.keyword`를 두는 Multi-fields 패턴을 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
   },
   {
     "type": "essay",
     "question": "색인 시 동의어 처리(`analyzer`)와 검색 시 동의어 처리(`search_analyzer`)의 장단점을 비교해 보세요.",
     "answer": "색인 시 처리는 검색 속도가 빠르지만 색인 크기가 커지고 동의어 추가 시 전체 재색인이 필요하다. 반면 검색 시 처리는 재색인 없이 동의어를 변경할 수 있지만 검색 비용이 늘어나고 파일 사전 변경 시 `_reload_search_analyzers`와 캐시 정리가 필요하다.",
-    "explanation": "운영 중 동의어 사전 변경 빈도와 검색 지연 시간 간의 트레이드오프를 고려해 선택한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+    "explanation": "동의어 사전 문법은 동등 관계(`A, B`: 양방향 확장)와 치환 관계(`A => B`: 단방향 치환)가 있으며, 검색 시 파일 기반 사전을 바꾼 뒤에는 `_reload_search_analyzers`와 `_cache/clear?request=true`를 실행해야 변경 사항이 반영된다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
   },
   {
     "type": "essay",
     "question": "Query Context와 Filter Context의 차이를 `_score`와 캐싱 관점에서 설명해 보세요.",
     "answer": "Query Context는 문서와 검색어의 유사도 점수(`_score`)를 계산하며 캐싱되지 않는다. 반면 Filter Context는 조건 일치 여부(True/False)만 판단해 `_score`를 계산하지 않고, 결과를 캐싱할 수 있어 성능 최적화에 유리하다.",
-    "explanation": "구조화 필드의 정확한 조건(`term`, `terms`, `range`)은 `bool.filter`의 Filter Context에 두는 것이 일반적이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+    "explanation": "자연어 전문 검색(`match`, `multi_match`)은 관련도 순위가 중요하므로 Query Context(`bool.must` 등)에 두고, `keyword`·숫자·날짜 같은 정확한 조건(`term`, `terms`, `range`)은 Filter Context(`bool.filter`)에 두어 캐싱 이점을 얻는다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
   }
 ]
