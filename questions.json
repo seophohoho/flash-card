@@ -409,6 +409,216 @@
   },
   {
     "type": "multiple",
+    "question": "Airflow Executor 중 각 Task를 독립적인 Pod로 실행하여 완전한 격리와 자동 확장을 지원하는 분산형 Executor는?",
+    "choices": [
+      "Sequential Executor",
+      "Local Executor",
+      "Celery Executor",
+      "Kubernetes Executor"
+    ],
+    "answer": 3,
+    "explanation": "Kubernetes Executor는 각 Task를 독립적인 Pod로 실행해 완전한 격리와 자동 확장을 지원하는 분산형 Executor다.\n• 1번(Sequential Executor): 한 번에 하나의 Task만 순차 실행하는 단일 프로세스형으로 개발·테스트용이다.\n• 2번(Local Executor): Scheduler 내부에서 멀티프로세싱으로 여러 Task를 병렬 실행하는 로컬 병렬형이다.\n• 3번(Celery Executor): 여러 워커 노드에 Task를 분산 실행하는 분산형이지만 Pod 단위 격리가 아니다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+  },
+  {
+    "type": "multiple",
+    "question": "한 번에 하나의 Task만 순차적으로 실행하며 주로 개발 및 테스트용으로 사용하는 Executor는?",
+    "choices": [
+      "Sequential Executor",
+      "Local Executor",
+      "Celery Executor",
+      "Kubernetes Executor"
+    ],
+    "answer": 0,
+    "explanation": "Sequential Executor는 단일 프로세스형으로 한 번에 하나의 Task만 순차 실행하며, 개발·테스트 환경에서 사용한다.\n• 2번(Local Executor): 로컬 환경에서 멀티프로세싱으로 여러 Task를 병렬 실행한다.\n• 3번(Celery Executor): 여러 워커 노드에 Task를 분산 실행해 대규모 환경에 적합하다.\n• 4번(Kubernetes Executor): 각 Task를 독립적인 Pod로 실행해 격리와 자동 확장을 지원한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+  },
+  {
+    "type": "multiple",
+    "question": "Airflow Webserver와 DAG Directory의 역할에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "Webserver는 DAG 파일을 직접 실행하는 워커 프로세스다",
+      "Webserver는 Meta DB와 통신해 DAG·Task 정보를 웹으로 보여주고 사용자와 상호작용한다",
+      "DAG Directory는 실행 로그만 저장하는 임시 폴더다",
+      "DAG Directory의 기본 경로는 `$AIRFLOW/logs/`이다"
+    ],
+    "answer": 1,
+    "explanation": "Webserver는 Meta DB와 통신해 DAG, DAG Run, Task Instance, Variable, Connection 등의 정보를 웹 UI에 표시하고 사용자와 상호작용한다.\n• 1번: Task를 실제로 실행하는 것은 Executor다.\n• 3번: DAG Directory는 Python으로 작성된 DAG 파일을 저장하는 공간이며, Scheduler가 주기적으로 스캔해 파싱한다.\n• 4번: DAG Directory의 기본 경로는 `$AIRFLOW/dags/`다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.5"
+  },
+  {
+    "type": "multiple",
+    "question": "Operator 종류 중 한 위치에서 다른 위치로 데이터를 이동하는 역할을 담당하는 것은?",
+    "choices": [
+      "Sensor Operators",
+      "Transfer Operators",
+      "Empty Operators",
+      "Database Operators"
+    ],
+    "answer": 1,
+    "explanation": "Transfer Operators(데이터 전송 오퍼레이터)는 S3→BigQuery 등 한 위치에서 다른 위치로 데이터를 이동한다.\n• 1번(Sensor Operators): 특정 이벤트나 조건이 감지될 때까지 대기한다.\n• 3번(Empty Operators): 실제 작업 없이 DAG의 논리적 흐름을 구성한다.\n• 4번(Database Operators): 데이터베이스에서 SQL을 실행한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.6"
+  },
+  {
+    "type": "multiple",
+    "question": "Airflow Web UI에서 DAG의 실행 이력을 날짜별 트리 구조로 제공해 특정 날짜의 Task 상태를 추적할 수 있는 화면은?",
+    "choices": [
+      "DAGs View",
+      "Graph View",
+      "Tree View",
+      "Gantt Chart"
+    ],
+    "answer": 2,
+    "explanation": "Tree View는 DAG의 실행 이력을 날짜별 트리 구조로 보여 주어 특정 실행 날짜의 Task 상태를 쉽게 추적할 수 있다.\n• 1번(DAGs View): 등록된 모든 DAG 목록과 활성/일시정지 상태를 조회하는 기본 화면이다.\n• 2번(Graph View): DAG 내부 Task 간 Upstream/Downstream 의존성을 그래프로 표현한다.\n• 4번(Gantt Chart): 각 Task의 실행 시간을 시각화해 병렬 실행과 병목을 분석한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.7"
+  },
+  {
+    "type": "multiple",
+    "question": "Trigger Rule 중 모든 Upstream Task의 성공·실패·스킵 여부와 관계없이 완료되기만 하면 실행되는 규칙은?",
+    "choices": [
+      "`all_success`",
+      "`all_done`",
+      "`none_failed`",
+      "`one_success`"
+    ],
+    "answer": 1,
+    "explanation": "`all_done`은 모든 Upstream Task가 성공, 실패, 스킵 어떤 상태로 끝나든 상관없이 완료되면 다음 Task를 실행한다.\n• 1번(`all_success`, 기본값): 모든 Upstream Task가 성공해야 실행된다.\n• 3번(`none_failed`): 실패한 Upstream이 없는 경우(성공 또는 스킵)에만 실행된다.\n• 4번(`one_success`): 최소 1개의 Upstream Task가 성공하면 실행된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+  },
+  {
+    "type": "multiple",
+    "question": "Trigger Rule 중 Upstream Task 중에 실패가 없는 경우(성공 또는 스킵)에 실행되는 규칙은?",
+    "choices": [
+      "`none_failed`",
+      "`none_failed_or_skipped`",
+      "`all_failed`",
+      "`one_failed`"
+    ],
+    "answer": 0,
+    "explanation": "`none_failed`는 Upstream Task 중 실패가 없으면(성공하거나 스킵된 경우) 실행된다.\n• 2번(`none_failed_or_skipped`): 실패뿐 아니라 스킵도 없어야 하므로 모두 성공한 경우에만 실행된다.\n• 3번(`all_failed`): 모든 Upstream Task가 실패해야 실행된다.\n• 4번(`one_failed`): 최소 1개의 Upstream Task가 실패하면 실행된다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+  },
+  {
+    "type": "multiple",
+    "question": "`schedule=\"@daily\"`, `start_date=datetime(2026, 11, 16)`으로 설정한 DAG의 첫 실행 시점은 언제인가?",
+    "choices": [
+      "2026-11-16 00:00",
+      "2026-11-16 12:00",
+      "2026-11-17 00:00",
+      "2026-11-15 00:00"
+    ],
+    "answer": 2,
+    "explanation": "Airflow에서 DAG은 `start_date` 직후가 아니라 첫 번째 `data_interval` 구간이 끝난 후에 처음 실행된다. 따라서 `@daily` 기준 2026-11-16 데이터를 처리하는 첫 실행은 2026-11-17 00:00에 발생한다.\n• 1·2·4번: 해당 날짜 구간의 데이터가 모두 쌓이기 전이므로 Airflow 스케줄링 규칙과 맞지 않는다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "multiple",
+    "question": "Airflow에서 `logical_date`에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "DAG이 실제로 실행된 시각(`run_at`)과 항상 같다",
+      "`data_interval_start`와 동일하며, 어떤 구간의 데이터를 처리하는 Run인지 나타낸다",
+      "미래 시점으로 설정할수록 데이터 정합성이 높아진다",
+      "수동 실행 시에는 `logical_date`가 아예 존재하지 않는다"
+    ],
+    "answer": 1,
+    "explanation": "`logical_date`는 각 DAG Run을 식별하는 논리적 날짜로 `data_interval_start`와 동일하며, 실제 실행 시간보다 과거 시점을 가리켜 데이터가 모두 적재된 뒤 처리되도록 정합성을 보장한다.\n• 1번: 실제 실행 시간(`run_at`)은 해당 구간 종료 후이므로 `logical_date`보다 늦다.\n• 3번: `start_date`를 미래 시점으로 설정하면 DAG이 예상대로 실행되지 않을 수 있다.\n• 4번: 수동 실행 시에도 `logical_date`는 존재하나 스케줄 기반 구간과 어긋날 수 있다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "multiple",
+    "question": "Cron 표현식으로 '3일에 한 번 실행' 같은 빈도 기반 스케줄을 정의하기 어려울 때 Airflow에서 대신 사용하는 방식은?",
+    "choices": [
+      "`schedule=None`",
+      "`schedule=\"@once\"`",
+      "`schedule=timedelta(days=3)`",
+      "`catchup=True`"
+    ],
+    "answer": 2,
+    "explanation": "Cron 식은 달력 기준이라 3일에 한 번 같은 고정 빈도를 표현하기 어려우므로, `timedelta(days=3)` 인스턴스를 사용해 빈도 기반 스케줄을 정의한다.\n• 1번(`None`): 자동 실행 없이 수동 실행만 한다.\n• 2번(`@once`): DAG을 단 한 번만 실행한다.\n• 4번(`catchup=True`): 누락된 과거 실행을 자동으로 채우는 옵션이지 실행 주기를 정의하지 않는다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "multiple",
+    "question": "DAG의 수동 실행과 자동 실행에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      "자동 실행은 스케줄러가 주기적으로 워크플로우를 관리하는 안정적 운영 중심 방식이다",
+      "수동 실행은 테스트, 장애 복구, 백필 등에 활용된다",
+      "수동 실행 시에도 `logical_date`는 존재한다",
+      "수동 실행은 항상 스케줄 기반 데이터 기준 구간과 정확히 일치한다"
+    ],
+    "answer": 3,
+    "explanation": "수동 실행 시에도 `logical_date`는 생성되지만 스케줄 기반 계산이 아니므로 데이터 기준 구간(`data_interval`)과 어긋날 수 있다.\n• 1·2·3번: 모두 수동 실행과 자동 실행의 올바른 특징이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "multiple",
+    "question": "Airflow에서 커스텀 Sensor를 직접 구현할 때 상속해야 하는 기본 클래스는?",
+    "choices": [
+      "`BaseSensorOperator`",
+      "`PythonOperator`",
+      "`EmptyOperator`",
+      "`BranchPythonOperator`"
+    ],
+    "answer": 0,
+    "explanation": "모든 Sensor는 `BaseOperator`를 상속한 `BaseSensorOperator`를 상속해 구현하며, `__init__()`과 조건을 확인하는 `poke(context)` 메서드를 작성한다.\n• 2번(`PythonOperator`): 일반 Python 함수를 실행하는 Action Operator다.\n• 3번(`EmptyOperator`): 실제 작업 없이 흐름만 잡는 Operator다.\n• 4번(`BranchPythonOperator`): Python 함수로 조건 분기를 결정하는 Operator다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.10"
+  },
+  {
+    "type": "multiple",
+    "question": "Airflow XCom의 특징 및 제약사항으로 옳지 않은 것은?",
+    "choices": [
+      "같은 DAG Run 내에서만 존재하며 다른 DAG Run과는 공유되지 않는다",
+      "문자열이나 숫자 같은 작은 크기의 데이터를 공유하는 데 적합하다",
+      "`PythonOperator` 사용 시 함수의 `return` 값이 자동으로 XCom에 등록된다",
+      "대용량 DataFrame을 Task 간에 직접 주고받는 용도로 권장된다"
+    ],
+    "answer": 3,
+    "explanation": "XCom은 Meta DB를 통해 작은 데이터를 전달하는 기능이므로 DataFrame 같은 대용량 데이터는 지원하지 않으며 외부 스토리지 경로를 전달하는 방식이 적합하다.\n• 1·2·3번: 모두 XCom의 정확한 동작 특징이다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.12"
+  },
+  {
+    "type": "multiple",
+    "question": "Airflow에서 `Variable`에 등록한 Key-Value 데이터가 저장되는 위치는?",
+    "choices": [
+      "DAG Directory(`$AIRFLOW/dags/`)",
+      "메타 데이터베이스(Meta DB)",
+      "로컬 브라우저 쿠키",
+      "Task 실행 로그 파일"
+    ],
+    "answer": 1,
+    "explanation": "`Variable`에 등록된 Key-Value는 Meta DB에 저장되어 모든 DAG가 공유할 수 있으며, Airflow UI·CLI·API를 통해 관리한다.\n• 1번(DAG Directory): Python DAG 소스 파일이 저장되는 폴더다.\n• 3·4번(브라우저 쿠키, 실행 로그): Variable 저장소와 무관하다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.14"
+  },
+  {
+    "type": "multiple",
+    "question": "Python 함수를 사용해 조건을 평가하고 다음에 실행할 Task를 동적으로 결정하는 분기 오퍼레이터는?",
+    "choices": [
+      "`ExternalTaskSensor`",
+      "`BranchPythonOperator`",
+      "`SparkSubmitOperator`",
+      "`EmptyOperator`"
+    ],
+    "answer": 1,
+    "explanation": "`BranchPythonOperator`는 Python 함수의 반환값(task_id)으로 실행할 다음 Task를 동적으로 결정하며, 선택되지 않은 분기의 Task는 `Skipped` 상태가 된다.\n• 1번(`ExternalTaskSensor`): 다른 DAG의 특정 Task 완료를 대기하는 센서다.\n• 3번(`SparkSubmitOperator`): Spark 애플리케이션을 클러스터에 제출하는 전용 연산자다.\n• 4번(`EmptyOperator`): 작업 실행 없이 논리적 흐름을 구성하는 연산자다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.16"
+  },
+  {
+    "type": "short",
+    "question": "Trigger Rule 중 최소 1개의 Upstream Task가 실패했을 때 실행되는 규칙 이름은?",
+    "answer": "one_failed",
+    "explanation": "장애 알림 전송 등 실패 대응 Task에 유용하다. 모든 Upstream 실패는 `all_failed`, 최소 1개 성공은 `one_success`, 실패가 없는 경우는 `none_failed`다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.8"
+  },
+  {
+    "type": "short",
+    "question": "Airflow에서 각 DAG Run이 어떤 구간의 데이터를 처리하는지 식별하며 `data_interval_start`와 동일한 논리적 날짜 개념은?",
+    "answer": "logical_date",
+    "explanation": "실제 실행 시각(`run_at`)과 다르며 항상 `logical_date`보다 늦게 실행되어 데이터가 모두 적재된 뒤 처리함으로써 데이터 정합성을 보장한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "short",
+    "question": "DAG 시작 날짜(`start_date`) 이후 누락된 과거 실행을 자동으로 채워 실행할지 여부를 결정하는 DAG 설정 옵션은?",
+    "answer": "catchup",
+    "explanation": "`catchup=True`이면 과거 미실행 구간을 자동으로 채우고, `catchup=False`이면 가장 최신 실행 기간부터만 실행한다. 수동 복구 작업인 `Backfill`과 구분한다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "essay",
+    "question": "Airflow에서 `start_date`를 미래 시점으로 설정하면 안 되는 이유와, `logical_date`가 실제 실행 시간과 다른 이유를 설명해 보세요.",
+    "answer": "`start_date`를 미래 시점으로 설정하면 DAG이 예상대로 스케줄링·실행되지 않을 수 있다. `logical_date`는 `data_interval_start`와 동일하며 해당 구간이 끝난 뒤에 DAG이 실행되므로, 데이터가 모두 적재된 이후 처리해 데이터 정합성을 보장하기 위해 실제 실행 시간보다 앞선 시점을 가리킨다.",
+    "explanation": "예를 들어 `@daily`, `start_date=11-16`이면 `logical_date=11-16`에 해당하는 데이터 구간이 끝나는 `11-17 00:00`에 첫 실행이 일어난다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.9"
+  },
+  {
+    "type": "essay",
+    "question": "배치 워크플로우에서 Airflow DAG을 사용할 때 얻을 수 있는 핵심 이점 4가지를 설명해 보세요.",
+    "answer": "정해진 스케줄에 따른 자동화, 실행 로그와 실패 이력 기록을 통한 유지보수 용이성, 여러 작업의 병렬 실행 및 관리가 가능한 확장성, Task 실패 시 자동 재시도와 오류 감지를 통한 안정적 운영이다.",
+    "explanation": "기존 Cron Job·Bash Script 방식의 한계(의존성 관리·장애 추적·모니터링 부족)를 해결하는 핵심 이유다.\n\n출처: 마지막 과목평가 준비 · Airflow §1.18"
+  },
+  {
+    "type": "multiple",
     "question": "정보 검색에서 역색인(Inverted Index)이 저장하는 구조는 무엇인가?",
     "choices": [
       "문서 ID 순서대로 전체 문장을 압축한 구조",
@@ -814,5 +1024,311 @@
     "question": "Query Context와 Filter Context의 차이를 `_score`와 캐싱 관점에서 설명해 보세요.",
     "answer": "Query Context는 문서와 검색어의 유사도 점수(`_score`)를 계산하며 캐싱되지 않는다. 반면 Filter Context는 조건 일치 여부(True/False)만 판단해 `_score`를 계산하지 않고, 결과를 캐싱할 수 있어 성능 최적화에 유리하다.",
     "explanation": "자연어 전문 검색(`match`, `multi_match`)은 관련도 순위가 중요하므로 Query Context(`bool.must` 등)에 두고, `keyword`·숫자·날짜 같은 정확한 조건(`term`, `terms`, `range`)은 Filter Context(`bool.filter`)에 두어 캐싱 이점을 얻는다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "multiple",
+    "question": "정보 검색의 데이터 수집 기술 중 웹 크롤링(Crawling)과 스크래핑(Scraping)의 차이로 옳은 것은?",
+    "choices": [
+      "크롤링은 웹 문서를 자동으로 수집해 색인하는 방식이고, 스크래핑은 특정 웹사이트에서 데이터를 추출해 가공하는 방식이다",
+      "크롤링은 SQL 쿼리로 DB를 조회하는 방식이고, 스크래핑은 로그를 삭제하는 방식이다",
+      "크롤링은 오타를 교정하는 알고리즘이고, 스크래핑은 역색인을 압축하는 방식이다",
+      "두 용어 모두 검색 결과의 유사도 점수를 계산하는 알고리즘이다"
+    ],
+    "answer": 0,
+    "explanation": "데이터 수집 기술에서 웹 크롤링은 웹 문서를 자동으로 수집해 색인하는 방식이고, 스크래핑은 특정 웹사이트에서 원하는 데이터를 추출해 가공하는 방식이다.\n• 2·3·4번: 모두 데이터 수집 기술이 아니라 DB 조회·점수 계산 등과 혼동한 잘못된 설명이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.1"
+  },
+  {
+    "type": "multiple",
+    "question": "Elastic Stack을 구성하는 요소로 옳게 짝지어진 것은?",
+    "choices": [
+      "Elasticsearch, Logstash, Beats, Kibana",
+      "Elasticsearch, Airflow, Hadoop, Hive",
+      "Elasticsearch, Spark, Kafka, Prometheus",
+      "Elasticsearch, MySQL, Redis, Grafana"
+    ],
+    "answer": 0,
+    "explanation": "Elastic Stack은 데이터 수집(Beats)·가공(Logstash)·색인/저장(Elasticsearch)·시각화(Kibana)로 구성된다.\n• 2·3·4번: Airflow·Hadoop·Spark·Kafka·MySQL·Redis·Grafana 등은 Elastic Stack의 기본 구성요소가 아니다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch의 기본 요소인 문서(Document)와 필드(Field)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "문서는 가장 작은 키-값 단위이고, 필드는 여러 인덱스를 묶은 그룹이다",
+      "문서는 색인될 수 있는 JSON 형식의 기본 정보 단위이고, 필드는 가장 작은 키-값(key-value) 단위이다",
+      "문서는 RDBMS의 Column에, 필드는 RDBMS의 Table에 대응한다",
+      "문서는 반드시 XML 형식으로만 저장해야 한다"
+    ],
+    "answer": 1,
+    "explanation": "Elasticsearch에서 문서(Document)는 JSON 형식으로 표현되는 색인의 기본 정보 단위(RDB의 Row)이며, 필드(Field)는 가장 작은 데이터 단위인 key-value 쌍(RDB의 Column)이다.\n• 1·3번: 문서와 필드의 크기·대응 관계가 잘못되었다.\n• 4번: XML이 아니라 JSON 형식을 주로 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.2"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch에서 `DELETE` 요청으로 문서를 삭제했을 때의 내부 동작으로 옳은 것은?",
+    "choices": [
+      "요청 즉시 디스크에서 물리적으로 완전히 제거된다",
+      "즉시 물리적으로 제거되지 않고 삭제 표시만 되며, 실제 저장 공간은 이후 Segment Merge 과정에서 회수된다",
+      "해당 문서가 속한 인덱스 전체가 함께 삭제된다",
+      "Primary Shard에서는 삭제되지만 Replica Shard에는 영구적으로 남는다"
+    ],
+    "answer": 1,
+    "explanation": "Lucene 세그먼트는 불변(Immutable)이므로 `DELETE` 시 문서는 즉시 물리 삭제되지 않고 논리적 삭제 표시만 되며, 이후 백그라운드 Segment Merge 과정에서 물리적으로 제거되고 공간이 회수된다.\n• 1·3·4번: 불변 세그먼트 및 복제(Replication) 동작 원리와 어긋난다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.4"
+  },
+  {
+    "type": "multiple",
+    "question": "Elasticsearch 노드 중 실제 데이터를 저장하며 CRUD, 색인(Indexing), 검색(Query), 집계(Aggregation) 작업을 처리하고 CPU·I/O·메모리를 많이 소모하는 노드는?",
+    "choices": [
+      "Master Node",
+      "Data Node",
+      "Ingest Node",
+      "Coordinating Node"
+    ],
+    "answer": 1,
+    "explanation": "Data Node는 실제 데이터를 저장·관리하며 색인·CRUD·검색·집계 작업을 수행하므로 하드웨어 리소스를 많이 소모한다.\n• 1번(Master Node): 클러스터 상태 관리, 인덱스 생성/삭제, 샤드 할당 등을 담당한다.\n• 3번(Ingest Node): 색인 전 필터링·변환·정제 파이프라인을 수행한다.\n• 4번(Coordinating Node): 클라이언트 요청을 라우팅하고 분산 검색 결과를 취합한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "클러스터 내부 구성요소 중 새로운 노드가 기존 클러스터에 원활하게 합류하도록 관리하고 노드 상태 변경을 추적하는 것은?",
+    "choices": [
+      "Routing Table",
+      "Gateway",
+      "Discovery Module",
+      "Segment Merger"
+    ],
+    "answer": 2,
+    "explanation": "Discovery Module은 새 노드의 클러스터 합류를 관리하고 노드 상태 변경을 추적한다.\n• 1번(Routing Table): 어떤 노드가 어떤 샤드를 보유하고 있는지 관리한다.\n• 2번(Gateway): 클러스터 상태와 데이터를 지속적으로 저장해 장애 시 복구를 지원한다.\n• 4번(Segment Merger): 작은 세그먼트를 병합하는 백그라운드 동작이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.5"
+  },
+  {
+    "type": "multiple",
+    "question": "동적 샤드 할당 설정 `cluster.routing.allocation.enable`의 값과 설명이 잘못 짝지어진 것은?",
+    "choices": [
+      "`all`: 모든 샤드 할당 허용 (기본값)",
+      "`primaries`: 프라이머리 샤드만 할당 허용",
+      "`new_primaries`: 새로 생성된 프라이머리 샤드만 할당 허용",
+      "`none`: 레플리카 샤드만 자동으로 추가 할당"
+    ],
+    "answer": 3,
+    "explanation": "`cluster.routing.allocation.enable`을 `none`으로 설정하면 모든 샤드 할당이 비활성화된다(장애 대응이나 롤링 재시작 시 활용).\n• 1·2·3번: 모두 `all`, `primaries`, `new_primaries`의 정확한 동작이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "마스터 선출에서 `Voting-only Master-eligible Node`의 특징으로 옳은 것은?",
+    "choices": [
+      "투표와 Quorum에는 참여하지만 active master로 선출되지는 않는다",
+      "active master가 다운되면 가장 먼저 active master로 승격된다",
+      "투표에 참여하지 않고 데이터 저장만 담당한다",
+      "클러스터에 반드시 1개만 둘 수 있다"
+    ],
+    "answer": 0,
+    "explanation": "Voting-only Master-eligible Node는 마스터 선출 투표와 정족수(Quorum)에는 참여하지만, 자기 자신이 active master로 선출되지는 않는 경량 투표 전용 노드다.\n• 2·3·4번: Voting-only 노드의 정의와 반대되거나 잘못된 설명이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "Data Tiering에서 `index.routing.allocation.include._tier_preference: \"data_cold,data_warm,data_hot\"`로 설정된 인덱스의 샤드 할당 순서로 옳은 것은?",
+    "choices": [
+      "항상 `data_hot` 노드에 먼저 할당한다",
+      "왼쪽부터 `data_cold` → `data_warm` → `data_hot` 순서로 가용 노드가 있는지 확인해 할당한다",
+      "세 티어 노드에 동일한 사본을 동시에 모두 할당한다",
+      "알파벳 역순으로 `data_warm`부터 확인한다"
+    ],
+    "answer": 1,
+    "explanation": "`_tier_preference`는 왼쪽부터 순서대로 클러스터에 해당 티어 노드가 최소 1개 이상 존재하는지 확인해 할당하며(`data_cold` → `data_warm` → `data_hot`), 모두 없으면 할당 불가 상태가 된다.\n• 1·3·4번: `_tier_preference`의 왼쪽 우선 순차 탐색 규칙과 맞지 않는다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "하나의 Index Alias에 기존 인덱스(`is_write_index: false`)와 신규 인덱스(`is_write_index: true`)를 함께 연결했을 때의 동작으로 옳은 것은?",
+    "choices": [
+      "검색과 쓰기 모두 신규 인덱스에서만 수행된다",
+      "검색은 연결된 모든 인덱스를 대상으로 수행되고, 쓰기는 `is_write_index: true`인 신규 인덱스에서만 처리된다",
+      "검색과 쓰기 모두 기존 인덱스와 신규 인덱스에 중복 수행된다",
+      "Alias에 두 개 이상의 인덱스를 연결하면 오류가 발생한다"
+    ],
+    "answer": 1,
+    "explanation": "하나의 Alias에 여러 인덱스가 연결된 경우 검색 요청은 연결된 전체 인덱스를 통합 조회하며, 쓰기 요청은 `is_write_index: true`로 지정된 단일 인덱스에서만 처리된다.\n• 1·3·4번: 통합 조회 및 `is_write_index`의 동작 방식과 어긋난다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "ILM(Index Lifecycle Management) 핵심 구성요소 중 특정 이름 패턴(`demo-ilm-*`)으로 생성되는 인덱스에 settings, mappings, alias, ILM 정책을 자동 적용하는 것은?",
+    "choices": [
+      "Index Template",
+      "Rollover",
+      "Routing Table",
+      "Segment Merge"
+    ],
+    "answer": 0,
+    "explanation": "Index Template은 특정 이름 패턴에 일치하는 새 인덱스가 생성될 때 `settings`, `mappings`, `alias`, ILM 정책을 자동으로 지정해 자동화된 생명주기 관리의 시작점을 제공한다.\n• 2번(Rollover): 크기·문서 수·시간 조건 충족 시 새 쓰기 인덱스를 생성·전환하는 기능이다.\n• 3번(Routing Table): 노드별 샤드 위치를 관리한다.\n• 4번(Segment Merge): 작은 세그먼트를 병합하는 작업이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
+  },
+  {
+    "type": "multiple",
+    "question": "Explicit Mapping(정적 매핑)을 사용할 때의 주의사항으로 옳은 것은?",
+    "choices": [
+      "한 번 설정된 기존 필드의 데이터 타입은 언제든 즉시 다른 타입으로 덮어쓸 수 있다",
+      "한 번 설정된 기존 필드의 데이터 타입 변경이 제한되므로, 변경 시 새 인덱스를 생성하고 재색인(Reindexing)해야 한다",
+      "Explicit Mapping을 쓰면 `text`와 `keyword` 타입을 함께 사용할 수 없다",
+      "인덱스 생성 후에는 새로운 필드를 절대 추가할 수 없다"
+    ],
+    "answer": 1,
+    "explanation": "Explicit Mapping은 사전에 필드 타입을 명확히 정의해 성능을 최적화하지만, 이미 생성된 필드의 타입 변경은 제한되므로 변경이 필요하면 새 인덱스를 만들고 데이터를 재색인해야 한다.\n• 1번: 기존 필드 타입을 직접 변경할 수 없다.\n• 3번: Multi-fields로 `text` 아래에 `fields.keyword`를 함께 정의할 수 있다.\n• 4번: `dynamic: strict`가 아닌 이상 새 필드 추가 자체는 가능하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "multiple",
+    "question": "모든 문서가 동일한 고정 상수 값을 가질 때 색인 크기를 줄이고 쿼리 속도를 높이며 수정이 불가능한 Keyword 계열 필드 타입은?",
+    "choices": [
+      "`keyword`",
+      "`constant_keyword`",
+      "`wildcard`",
+      "`search_as_you_type`"
+    ],
+    "answer": 1,
+    "explanation": "`constant_keyword`는 모든 문서가 동일한 상수 값을 가질 때 사용해 색인 크기를 줄이고 쿼리 성능을 최적화하며, 값 수정이 불가능하다.\n• 1번(`keyword`): 일반 정확 일치·정렬·집계용 문자열 타입이다.\n• 3번(`wildcard`): `*`, `?` 와일드카드·정규식 패턴 검색에 최적화된 타입이다.\n• 4번(`search_as_you_type`): 자동완성(Autocomplete) prefix 검색용 Text 계열 타입이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "multiple",
+    "question": "입력 중인 검색어에 대해 내부적으로 shingle과 prefix용 subfield를 활용해 자동완성(Autocomplete) 검색을 쉽게 구성하는 필드 타입은?",
+    "choices": [
+      "`wildcard`",
+      "`match_only_text`",
+      "`search_as_you_type`",
+      "`constant_keyword`"
+    ],
+    "answer": 2,
+    "explanation": "`search_as_you_type`은 점진적으로 입력이 확장되는 자동완성(prefix) 검색을 지원하는 Text 계열 타입이다(임의 중간 문자열 검색에는 `n-gram` 등 별도 설계 필요).\n• 1번(`wildcard`): 로그 등 긴 비정형 문자열의 와일드카드·정규식 패턴 검색에 최적화되어 있다.\n• 2번(`match_only_text`): `_score`를 계산하지 않아 저장 공간을 절약하는 로그 분석용 타입이다.\n• 4번(`constant_keyword`): 모든 문서가 동일한 상수 값을 가질 때 사용한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.7"
+  },
+  {
+    "type": "multiple",
+    "question": "Forward Index(정방향 인덱스)와 Inverted Index(역방향 인덱스)의 비교로 옳은 것은?",
+    "choices": [
+      "Forward Index는 단어 중심으로 구축하고, Inverted Index는 문서 중심으로 구축한다",
+      "Forward Index는 문서 중심으로 구축해 검색 시 모든 문서를 순회해야 해 느리고, Inverted Index는 단어 중심으로 구축해 빠르게 검색한다",
+      "Elasticsearch는 기본적으로 Forward Index만 사용해 전문 검색을 수행한다",
+      "Inverted Index는 정렬과 집계에만 사용되고 검색에는 쓰이지 않는다"
+    ],
+    "answer": 1,
+    "explanation": "Forward Index는 문서별 단어 목록을 저장해 구축은 단순하지만 검색 시 전체 순회가 필요해 느리다. 반면 Inverted Index는 단어별 문서 목록을 저장하는 Elasticsearch 기본 구조로 특정 단어를 매우 빠르게 찾는다.\n• 1·3·4번: 두 인덱스의 구축 기준과 Elasticsearch 기본 방식이 반대로 설명되었다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.8"
+  },
+  {
+    "type": "multiple",
+    "question": "Analyzer 구성요소 중 원본 텍스트에서 HTML 태그를 제거(`html_strip`)하거나 정규식으로 문자를 치환(`pattern_replace`)하는 전처리 단계는?",
+    "choices": [
+      "Character Filter",
+      "Tokenizer",
+      "Token Filter",
+      "Query Parser"
+    ],
+    "answer": 0,
+    "explanation": "Character Filter는 Tokenizer 이전에 원본 문자열을 전처리하는 단계로, `html_strip`, `mapping`, `pattern_replace` 등이 있으며 0개 이상 적용할 수 있다.\n• 2번(Tokenizer): 전처리된 텍스트를 토큰으로 분리한다(`whitespace`, `standard`, `ngram`, 반드시 1개).\n• 3번(Token Filter): 분리된 토큰을 가공한다(`lowercase`, `stop`, `synonym`, 0개 이상).\n• 4번(Query Parser): 검색 질의를 구문 분석하는 단계다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "multiple",
+    "question": "Analyzer의 Token Filter 예시로 옳게 묶인 것은?",
+    "choices": [
+      "`html_strip`, `mapping`, `pattern_replace`",
+      "`whitespace`, `standard`, `ngram`",
+      "`lowercase`, `stop`, `synonym`",
+      "`term`, `terms`, `range`"
+    ],
+    "answer": 2,
+    "explanation": "`lowercase`(소문자화), `stop`(불용어 제거), `synonym`(동의어 처리)은 Tokenizer가 분리한 토큰을 추가·수정·삭제하는 Token Filter다.\n• 1번(`html_strip`, `mapping`, `pattern_replace`): Character Filter 예시다.\n• 2번(`whitespace`, `standard`, `ngram`): Tokenizer 예시다.\n• 4번(`term`, `terms`, `range`): Term-level 검색 쿼리다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "multiple",
+    "question": "한국어 Nori 분석기의 Token Filter와 역할이 잘못 짝지어진 것은?",
+    "choices": [
+      "`nori_part_of_speech`: 품사(POS) 기반으로 조사·어미 등 불필요한 품사 제거(`stoptags`)",
+      "`nori_readingform`: 한자를 한글 발음으로 변환",
+      "`nori_number`: 한글 숫자를 표준 숫자로 변환(예: \"일\" → \"1\")",
+      "`nori_tokenizer`: HTML 태그를 제거하는 Character Filter"
+    ],
+    "answer": 3,
+    "explanation": "`nori_tokenizer`는 HTML 태그를 제거하는 Character Filter가 아니라, 한국어 형태소 분석을 수행해 토큰을 분리하는 Tokenizer다.\n• 1·2·3번: 모두 Nori가 제공하는 핵심 Token Filter의 올바른 역할이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "multiple",
+    "question": "동의어 사전 문법에서 `notebook, laptop`과 `notebook => laptop`의 차이로 옳은 것은?",
+    "choices": [
+      "둘 다 `notebook`을 `laptop`으로만 단방향 치환한다",
+      "`A, B`는 동등 관계(양방향 확장)이고, `A => B`는 A를 대표 표현 B로 치환하는 단방향 관계다",
+      "`A => B`는 양방향 확장이고, `A, B`는 불용어 제거 문법이다",
+      "동의어 사전 파일을 수정하면 검색 시 분석기도 별도 리로드나 캐시 정리 없이 즉시 반영된다"
+    ],
+    "answer": 1,
+    "explanation": "동의어 사전에서 `A, B`는 두 단어를 같은 의미로 양방향 확장하고, `A => B`는 A를 대표 표현 B로 단방향 치환한다.\n• 1·3번: 동등 관계와 치환 관계의 방향이 잘못 설명되었다.\n• 4번: 검색 시(`search_analyzer`) 파일 사전을 수정하면 `_reload_search_analyzers` 실행과 `_cache/clear?request=true` 캐시 정리가 필요하다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "multiple",
+    "question": "URI 검색(`GET /products/_search?...`)의 주요 파라미터 기본값으로 옳은 것은?",
+    "choices": [
+      "`default_operator`: `AND`, `size`: `100`, `from`: `1`",
+      "`default_operator`: `OR`, `size`: `10`, `from`: `0`, `analyze_wildcard`: `false`",
+      "`default_operator`: `NOT`, `size`: `50`, `_source`: `false`",
+      "`default_operator`: `OR`, `size`: `0`, `from`: `10`"
+    ],
+    "answer": 1,
+    "explanation": "URI 검색의 기본값은 `default_operator=OR`, `size=10`, `from=0`, `analyze_wildcard=false`, `_source=true`다.\n• 1·3·4번: 기본값이 잘못 표기되었다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "multiple",
+    "question": "Query DSL에서 기본 정렬과 특정 필드 기준 정렬(`sort`)에 대한 설명으로 옳은 것은?",
+    "choices": [
+      "기본 정렬은 문서 ID 오름차순이며 `_score`는 사용되지 않는다",
+      "기본 정렬은 `_score`(BM25) 내림차순이며, `price` 같은 특정 필드로 정렬하면 각 문서의 `_score`와 `max_score`는 `null`로 반환된다",
+      "특정 필드로 정렬하면 반드시 `size`를 0으로 설정해야 한다",
+      "다중 인덱스 검색에서는 정렬 기능을 사용할 수 없다"
+    ],
+    "answer": 1,
+    "explanation": "Elasticsearch의 기본 정렬은 BM25 기반 `_score` 내림차순이며, 특정 필드로 정렬을 지정하면 유사도 점수 계산을 생략하므로 `_score`와 `max_score`가 `null`로 반환된다.\n• 1·3·4번: 기본 정렬 기준 및 정렬 제약에 대한 잘못된 설명이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "multiple",
+    "question": "Query DSL에서 사용자 검색창 입력을 그대로 `query_string` 쿼리에 넣지 않고 `simple_query_string`을 고려해야 하는 이유는?",
+    "choices": [
+      "`query_string`은 `AND`와 `OR` 연산자를 지원하지 않기 때문이다",
+      "`query_string`은 Lucene 문법 오류나 의도치 않은 검색이 발생할 수 있기 때문이다",
+      "`simple_query_string`은 집계(Aggregation) 전용 쿼리이기 때문이다",
+      "`query_string`은 `keyword` 필드에서만 동작하기 때문이다"
+    ],
+    "answer": 1,
+    "explanation": "`query_string`은 Lucene Query Syntax를 그대로 파싱하므로 사용자 입력에 특수문자나 잘못된 문법이 들어가면 구문 오류나 의도치 않은 검색이 발생할 수 있어 `simple_query_string`을 고려한다.\n• 1번: `query_string`은 `AND`/`OR`/범위/와일드카드/정규식을 모두 지원한다.\n• 3·4번: `simple_query_string`과 `query_string`의 용도에 대한 잘못된 설명이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "multiple",
+    "question": "Metric Aggregation 중 `count`, `min`, `max`, `avg`, `sum` 5가지 통계 값을 한 번에 모두 반환하는 집계 연산은?",
+    "choices": [
+      "`terms`",
+      "`histogram`",
+      "`stats`",
+      "`range`"
+    ],
+    "answer": 2,
+    "explanation": "`stats`는 개별 숫자 필드의 `count`, `min`, `max`, `avg`, `sum`을 한 번에 계산해 반환하는 Metric Aggregation이다.\n• 1번(`terms`), 2번(`histogram`), 4번(`range`): 모두 데이터를 조건별로 그룹화하는 Bucket Aggregation이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.11"
+  },
+  {
+    "type": "multiple",
+    "question": "Bucket Aggregation 유형과 설명이 잘못 짝지어진 것은?",
+    "choices": [
+      "`terms`: 특정 필드 값별로 그룹화 (SQL의 `GROUP BY` 역할)",
+      "`range`: 지정한 숫자 범위 구간별로 그룹화",
+      "`histogram`: 고정된 숫자 간격(예: 100 단위)으로 그룹화",
+      "`date_histogram`: 문자열 길이를 기준으로 그룹화"
+    ],
+    "answer": 3,
+    "explanation": "`date_histogram`은 문자열 길이가 아니라 월별·일별 등 날짜/시간 단위로 데이터를 그룹화하는 Bucket Aggregation이다.\n• 1·2·3번: 모두 `terms`, `range`, `histogram`의 올바른 설명이다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.11"
+  },
+  {
+    "type": "short",
+    "question": "특정 텍스트를 지정한 Analyzer로 처리했을 때 분리되는 `token`, `start_offset`, `end_offset`, `type`, `position`을 테스트해 보는 API는?",
+    "answer": "_analyze",
+    "explanation": "`POST _analyze` API를 통해 Custom Analyzer나 Nori 분석기가 텍스트를 어떻게 토큰화하는지 색인 전에 직접 검증할 수 있다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.9"
+  },
+  {
+    "type": "short",
+    "question": "동일 인덱스 내에서 특정 필드가 존재하는 문서만 골라 검색할 때 사용하는 쿼리 이름은?",
+    "answer": "exists",
+    "explanation": "Elasticsearch는 같은 인덱스 안에서도 문서마다 필드 유무가 다를 수 있으므로 `\"exists\": { \"field\": \"description\" }` 형태로 필드 존재 여부를 필터링한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.10"
+  },
+  {
+    "type": "essay",
+    "question": "Index Alias를 활용해 다운타임 없이(무중단으로) 인덱스를 교체하는 절차와 핵심 원리를 설명해 보세요.",
+    "answer": "새 인덱스를 Alias 없이 생성해 기존 데이터를 이관·검증하고 이관 중 변경분을 반영한 뒤, 단일 `POST _aliases` 요청으로 기존 인덱스 `remove`와 새 인덱스 `add`를 원자적으로 동시 수행한다. 애플리케이션은 고정된 Alias 이름만 사용하므로 중단 없이 새 인덱스로 전환된다.",
+    "explanation": "기존 인덱스와 새 인덱스를 함께 Alias에 연결해 통합 조회하면서 새 인덱스에만 쓰도록 할 때는 `is_write_index: true`를 지정한다.\n\n출처: 마지막 과목평가 준비 · Elasticsearch §2.6"
   }
 ]
